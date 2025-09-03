@@ -12,6 +12,7 @@ app.use(
 );
 
 app.use("/auth", authRoutes);
+app.use("/api/add", addRoutes);
 app.use("/api/input", (req, res) => {
   res.status(200).json({
     message: "got it",

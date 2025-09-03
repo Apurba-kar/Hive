@@ -4,6 +4,7 @@ import User from "../models/User.js";
 import { getAllDocsWithContent } from "../services/googleDocs.js";
 
 dotenv.config();
+
 const oauth2Client = {
   client_id: process.env.GOOGLE_OAUTH_CLIENT_ID,
   client_secret: process.env.GOOGLE_OAUTH_CLIENT_SECRET,
