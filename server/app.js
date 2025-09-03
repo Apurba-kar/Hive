@@ -12,6 +12,11 @@ app.use(
 );
 
 app.use("/auth", authRoutes);
+app.use("/api/input", (req, res) => {
+  res.status(200).json({
+    message: "got it",
+  });
+});
 
 app.all("*all", (req, res) => {
   res.status(404).send("not found");
