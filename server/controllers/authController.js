@@ -1,6 +1,7 @@
 import axios from "axios";
 import dotenv from "dotenv";
 import User from "../models/User.js";
+import jwt from "jsonwebtoken";
 import { getAllDocsWithContent } from "../services/googleDocs.js";
 
 dotenv.config();
@@ -45,6 +46,7 @@ export const googleAuth = async (req, res) => {
       email,
       username,
       password: "beehive",
+      passwordConfirm: "beehive",
       picture,
       googleRefreshToken: refresh_token,
     };
@@ -55,14 +57,14 @@ export const googleAuth = async (req, res) => {
       existingUser.googleRefreshToken = refresh_token;
       await existingUser.save();
     } else {
-      const newUser = new User(user);
-      await newUser.save();
+      // console.log(user);
+      const newUser = await User.create(user);
     }
 
     res.json({
       access_token,
       refresh_token,
-      expires_in, // seconds
+      expires_in,
     });
   } catch (err) {
     console.error(err.response?.data || err.message);
@@ -94,4 +96,106 @@ export const refreshToken = async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: "Failed to refresh token" });
   }
+};
+
+export const register = async (req, res) => {
+  console.log(req.body);
+  const email = req.body.email;
+  const password = req.body.password;
+  const passwordConfirm = req.body.passwordConfirm;
+  const username = req.body.username;
+  const picture = req.body.picture || null;
+  try {
+    if (!email || !password || !passwordConfirm || !username) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ message: "Invalid email format" });
+    }
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+
+    const newUser = await User.create({
+      email,
+      password,
+      passwordConfirm,
+      username,
+      picture,
+    });
+
+    const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRES_IN,
+    });
+    // console.log(token);
+    res.cookie("jwt", token, {
+      expires: new Date(
+        Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
+      ),
+      httpOnly: true,
+      sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+    });
+    res.status(201).json({
+      status: "success",
+      user: newUser,
+    });
+  } catch (err) {
+    return res.status(400).json({ message: err.message });
+  }
+};
+
+export const login = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    //1) check if email and password exist
+    if (!email || !password) {
+      return res
+        .status(400)
+        .json({ message: "Please provide email and password" });
+    }
+    //2) check if user exists && password is correct
+    const user = await User.findOne({ email }).select("+password");
+    if (!user)
+      return res.status(401).json({ message: "Invalid email or password" });
+    const isPasswordCorrect = await user.matchPassword(password);
+    if (!isPasswordCorrect)
+      return res.status(401).json({ message: "Invalid email or password" });
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRES_IN,
+    });
+    res.cookie("jwt", token, {
+      expires: new Date(
+        Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
+      ),
+      httpOnly: true,
+      sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+    });
+
+    //3) if everything is ok, send token to client
+    res.status(200).json({
+      status: "success",
+      user,
+    });
+  } catch (err) {
+    console.error("Login error:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+export const logout = (req, res) => {
+  res.cookie("jwt", "loggedout", {
+    expires: new Date(Date.now() + 10 * 1000),
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
+  res.status(200).json({
+    status: "success",
+    message: "User logged out successfully",
+  });
 };
