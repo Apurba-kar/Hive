@@ -1,5 +1,3 @@
-// import fetch from "node-fetch";
-
 const NOTION_TOKEN = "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"; // replace with user's token
 
 // Fetch all pages the integration has access to
