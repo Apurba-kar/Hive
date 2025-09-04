@@ -1,20 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-
 @import "tailwindcss";
 
 * {
-  font-family: "Poppins", sans-serif;
+  font-family: "Roboto Flex", sans-serif;
 }
-body {
-  overflow: hidden;
+body::-webkit-scrollbar {
+  width: 0.5em;
+  height: 0.5em;
+}
+
+body::-webkit-scrollbar-track {
+  background: #1c1c1c;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: #666;
 }
 textarea::-webkit-scrollbar {
   display: none;
-}git 
+}
 .chatBackground {
   background: url("/bg.svg");
   background-repeat: repeat;
-  background-size: 100%;
-
+  background-size: 1100px;
   object-fit: cover;
+}
+.loginBox {
+  background: url("/bg.svg");
+  background-repeat: repeat;
+  background-size: 1100px;
+  object-fit: cover;
+}
+.heroSection {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+.chatArea::-webkit-scrollbar {
+  width: 0px;
 }

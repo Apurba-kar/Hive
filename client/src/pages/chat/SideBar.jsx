@@ -142,10 +142,10 @@ function SideBar() {
               }`}
             >
               <p className="text-gray-200 font-medium text-sm whitespace-nowrap">
-                User Name
+                Aswanth balaji
               </p>
               <p className="text-gray-400 text-xs whitespace-nowrap">
-                user@example.com
+                24je0937@iitism.ac.in{" "}
               </p>
             </div>
           </div>

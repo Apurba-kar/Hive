@@ -6,7 +6,6 @@ const Terms = () => (
       Welcome to Hive “Searchable Memory for Teams”. By using our service, you
       agree to the following terms:
     </p>
-
     <h2 className="text-xl font-semibold mt-8 mb-2 text-gray-900">
       1. Use of Service
     </h2>

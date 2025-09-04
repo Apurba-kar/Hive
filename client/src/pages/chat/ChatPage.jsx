@@ -4,7 +4,7 @@ import { ArrowUp } from "lucide-react";
 import ChatArea from "./ChatArea";
 import { useMutation } from "@tanstack/react-query";
 import { sendQuery } from "../../api/query";
-const text = ["All", "Notion", "Docs", "Slack", "GitHub"];
+const text = ["All", "Notion", "Docs", "Slack"];
 
 function ChatPage() {
   const [value, setValue] = useState("");
@@ -33,14 +33,6 @@ function ChatPage() {
     <div className="w-screen h-screen bg-[#1c1c1c] flex">
       <SideBar />
       <div className="flex-1 text-white chatBackground  relative overflow-hidden p-4 ">
-        {/* <img
-          src="/bg.svg"
-          className="absolute left-0 to-0 h-full w-full"
-          alt=""
-          style={{
-            zIndex: 0,
-          }}
-        /> */}
         <div
           className="h-full mx-auto max-w-4xl flex flex-col"
           style={{
@@ -49,9 +41,10 @@ function ChatPage() {
         >
           {/* //* Chat area */}
           <ChatArea />
+
           {/* Inputbox */}
           <form
-            className="inputBox w-full flex flex-col rounded-2xl p-2 bg-[#333]"
+            className="inputBox w-full flex flex-col rounded-2xl p-2 bg-[#1c1c1c]"
             onSubmit={(e) => {
               e.preventDefault();
               mutate(value);
@@ -64,7 +57,7 @@ function ChatPage() {
               ref={textareaRef}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              className="bg-[#333] text-white w-full resize-none overflow-y-auto rounded-md px-2 py-2 outline-none"
+              className=" text-white w-full resize-none overflow-y-auto rounded-md px-2 py-2 outline-none"
               placeholder="Ask me anything..."
               style={{ maxHeight: "200px" }}
             />
@@ -74,8 +67,8 @@ function ChatPage() {
                 {text.map((item, index) => (
                   <span
                     className={`${
-                      index === 0 ? "bg-[#777]" : ""
-                    } px-4 py-1 border border-gray-500 text-white rounded-2xl cursor-pointer`}
+                      index === 0 ? "bg-[#603b19] border border-[#915116]" : ""
+                    } px-4 py-1 bg-[#333]  text-white rounded-2xl cursor-pointer`}
                     key={index}
                   >
                     {item}

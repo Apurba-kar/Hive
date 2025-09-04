@@ -32,10 +32,15 @@ function GoogleButton() {
   });
   return (
     <span
-      className="text-2xl font-bold px-4 py-2 bg-pink-500 text-white cursor-pointer hover:bg-pink-600"
+      className="text-xl flex justify-center gap-2 w-full max-w-sm px-4 py-[10px] rounded-lg bg-white  cursor-pointer hover:bg-gray-200"
       onClick={googleLogin}
     >
-      Google
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/archive/c/c1/20170301123009%21Google_%22G%22_logo.svg"
+        alt=""
+        className="h-[28px]"
+      />
+      <span>Continue with Google</span>
     </span>
   );
 }
