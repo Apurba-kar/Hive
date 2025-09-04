@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Privacy from "./pages/docs/Privacy";
 import Terms from "./pages/docs/Terms";
 import AuthPage from "./pages/auth/AuthPage";
-import ChatPage from "./pages/Chat/ChatPage";
+import ChatPage from "./pages/chat/ChatPage";
 
 const queryClient = new QueryClient({
   deafultOptions: {
