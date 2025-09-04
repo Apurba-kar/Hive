@@ -30,7 +30,7 @@ function ChatPage() {
   }, [value]);
 
   return (
-    <div className="w-screen h-screen bg-[#1c1c1c] flex">
+    <div className="w-screen h-screen bg-[#1c1c1c] flex overflow-hidden">
       <SideBar />
       <div className="flex-1 text-white chatBackground  relative overflow-hidden p-4 ">
         <div

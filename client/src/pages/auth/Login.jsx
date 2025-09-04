@@ -1,6 +1,23 @@
+import { useForm } from "react-hook-form";
 import Google from "./Google";
 import { Link } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { handleLogin } from "../../api/auth";
+
 function Login() {
+  const { handleSubmit, register } = useForm();
+
+  const { mutate: loginMutate, isPending } = useMutation({
+    mutationFn: handleLogin,
+    onSuccess: () => {
+      alert("success");
+    },
+    onError: (err) => {
+      alert(err.message);
+    },
+  });
+
+  const onSubmit = (data) => loginMutate(data);
   return (
     <div className="w-screen h-screen bg-[#333] flex">
       {/* Left side  */}
@@ -18,38 +35,32 @@ function Login() {
               HivE
             </h1>
           </div>
-          <form className="w-full max-w-md space-y-3 mt-6 bg-green-0 flex flex-col items-center justify-center">
-            {/* <input
-              type="text"
-              name="username"
-              placeholder="Username"
-              id="username"
-              className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
-            /> */}
-
+          <form
+            className="w-full max-w-md space-y-3 mt-6 bg-green-0 flex flex-col items-center justify-center"
+            onSubmit={handleSubmit(onSubmit)}
+          >
             <input
               type="email"
               name="email"
               id="email"
               placeholder="Email"
+              {...register("email")}
               className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
             />
-
             <input
               type="password"
               name="password"
               id="password"
               placeholder="Password"
+              {...register("password")}
               className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
             />
-
-            {/* <input
-              type="password"
-              name="confirmPassword"
-              id="confirmPassword"
-              placeholder="Confirm Password"
-              className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
-            /> */}
+            <button
+              type="submit"
+              className="bg-orange-400 hover:bg-orange-500 py-2 text-lg w-full max-w-sm text-white rounded-xl cursor-pointer duration-300 duration-all"
+            >
+              {isPending ? "Loggin in..." : "Login"}
+            </button>
           </form>
           <div className="w-full max-w-sm flex items-center my-4">
             <div className="flex-grow h-px bg-orange-400" />

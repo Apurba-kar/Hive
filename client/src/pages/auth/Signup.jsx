@@ -1,8 +1,29 @@
 import Google from "./Google";
 import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { useMutation } from "@tanstack/react-query";
+import { handleSignup } from "../../api/auth";
 function Signup() {
+  const { handleSubmit, register } = useForm();
+
+  const {
+    mutate: signupMutate,
+    isPending,
+    data,
+  } = useMutation({
+    mutationFn: handleSignup,
+    onSuccess: () => {
+      alert("success");
+    },
+    onError: (err) => {
+      alert(err.message);
+    },
+  });
+
+  const onSubmit = (data) => signupMutate(data);
+
   return (
-    <div className="w-screen h-screen bg-[#333] flex">
+    <div className="w-screen h-[100vh] bg-[#333] flex overflow-hidden">
       {/* Left side  */}
       <div className="w-full lg:w-1/2 h-full px-10 sm:px-22 py-10 ">
         <div className="h-full w-full  flex flex-col justify-center items-center ">
@@ -18,13 +39,18 @@ function Signup() {
               HivE
             </h1>
           </div>
-          <form className="w-full max-w-md space-y-3 mt-6 bg-green-0 flex flex-col items-center justify-center">
+          <form
+            className="w-full max-w-md space-y-3 mt-6 bg-green-0 flex flex-col items-center justify-center"
+            onSubmit={handleSubmit(onSubmit)}
+          >
             <input
               type="text"
               name="username"
               placeholder="Username"
               id="username"
+              {...register("username")}
               className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
+              disabled={isPending}
             />
 
             <input
@@ -32,7 +58,9 @@ function Signup() {
               name="email"
               id="email"
               placeholder="Email"
+              {...register("email")}
               className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
+              disabled={isPending}
             />
 
             <input
@@ -40,7 +68,9 @@ function Signup() {
               name="password"
               id="password"
               placeholder="Password"
+              {...register("password")}
               className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
+              disabled={isPending}
             />
 
             <input
@@ -48,8 +78,17 @@ function Signup() {
               name="confirmPassword"
               id="confirmPassword"
               placeholder="Confirm Password"
+              {...register("passwordConfirm")}
               className="bg-[#4a4a4a] border-2 border-[#444] rounded-xl px-4 py-2 text-lg w-full max-w-sm text-white outline-none "
+              disabled={isPending}
             />
+            <button
+              type="submit"
+              className="bg-orange-400 hover:bg-orange-500 py-2 text-lg w-full max-w-sm text-white rounded-xl cursor-pointer duration-300 duration-all"
+              disabled={isPending}
+            >
+              {isPending ? "Signing up..." : "Sign up"}
+            </button>
           </form>
           <div className="w-full max-w-sm flex items-center my-4">
             <div className="flex-grow h-px bg-orange-400" />

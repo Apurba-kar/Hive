@@ -6,20 +6,20 @@ import {
   Github,
   Settings,
   PanelLeft,
+  CircleSmall,
   X,
+  Command,
 } from "lucide-react";
-
+const menuItems = [
+  { icon: CircleSmall, label: "My workSpace 01", active: true },
+  { icon: FileText, label: "My workSpace 01" },
+  // { icon: MessageSquare, label: "Messages" },
+  // { icon: Github, label: "GitHub" },
+  // { icon: Settings, label: "Settings" },
+];
 function SideBar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  const menuItems = [
-    { icon: Home, label: "Home", active: true },
-    { icon: FileText, label: "Documents" },
-    { icon: MessageSquare, label: "Messages" },
-    { icon: Github, label: "GitHub" },
-    { icon: Settings, label: "Settings" },
-  ];
 
   return (
     <>
@@ -50,6 +50,7 @@ function SideBar() {
           z-50 lg:z-auto
           flex flex-col
           border-r border-[#444]
+          overflow-clip
           ${
             isMobileOpen
               ? "translate-x-0"
@@ -92,10 +93,36 @@ function SideBar() {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 py-4 px-[10px]">
+        <nav className="flex-1 py-4 px-[10px] border-b border-[#444]">
+          <div className=" text-lg text-white mb-2">
+            <div
+              href="#"
+              className={`
+                      flex items-center rounded-lg
+                      transition-all duration-200 
+                      ${
+                        true
+                          ? " text-white"
+                          : "text-gray-300 hover:bg-[#444] hover:text-white"
+                      }
+                      ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
+                    `}
+            >
+              <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
+                <Command size={20} />
+              </div>
+              <span
+                className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
+                  isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+                }`}
+              >
+                My Teamspaces
+              </span>
+            </div>
+          </div>
           <ul className="space-y-2">
             {menuItems.map((item, index) => {
-              const Icon = item.icon;
+              // const Icon = <CircleSmall />;
               return (
                 <li key={index}>
                   <a
@@ -112,7 +139,7 @@ function SideBar() {
                     `}
                   >
                     <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
-                      <Icon size={20} />
+                      <CircleSmall size={20} />
                     </div>
                     <span
                       className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
@@ -126,6 +153,80 @@ function SideBar() {
               );
             })}
           </ul>
+        </nav>
+
+        <nav className="flex-1 py-4 px-[10px]">
+          <div className=" text-lg text-white mb-2">
+            <div
+              href="#"
+              className={`
+                      flex items-center rounded-lg
+                      transition-all duration-200 
+                      ${
+                        true
+                          ? " text-white"
+                          : "text-gray-300 hover:bg-[#444] hover:text-white"
+                      }
+                      ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
+                    `}
+            >
+              <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
+                <Command size={20} />
+              </div>
+              <span
+                className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
+                  isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+                }`}
+              >
+                Collaborations
+              </span>
+            </div>
+          </div>
+
+          <ul className="space-y-2">
+            {menuItems.map((item, index) => {
+              // const Icon = <CircleSmall />;
+              return (
+                <li key={index}>
+                  <a
+                    href="#"
+                    className={`
+                      flex items-center rounded-lg
+                      transition-all duration-200
+                      ${
+                        item.active
+                          ? "bg-[#555] text-white"
+                          : "text-gray-300 hover:bg-[#444] hover:text-white"
+                      }
+                      ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
+                    `}
+                  >
+                    <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
+                      <CircleSmall size={20} />
+                    </div>
+                    <span
+                      className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
+                        isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <nav className="px-2 ">
+          <div className=" flex gap-2">
+            <button className="flex-1 bg-white py-2 cursor-pointer rounded hover:bg-gray-200">
+              {isCollapsed ? "G" : "Google"}
+            </button>
+            <button className="flex-1  text-white bg-[#666] py-2 cursor-pointer rounded hover:bg-[#666]/80">
+              {isCollapsed ? "G" : "Google"}
+            </button>
+          </div>
         </nav>
 
         {/* Footer */}

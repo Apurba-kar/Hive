@@ -5,6 +5,9 @@
 * {
   font-family: "Roboto Flex", sans-serif;
 }
+/* body {
+  overflow: hidden;
+} */
 body::-webkit-scrollbar {
   width: 0.5em;
   height: 0.5em;
