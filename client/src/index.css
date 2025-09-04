@@ -5,7 +5,16 @@
 * {
   font-family: "Poppins", sans-serif;
 }
-
+body {
+  overflow: hidden;
+}
 textarea::-webkit-scrollbar {
   display: none;
+}git 
+.chatBackground {
+  background: url("/bg.svg");
+  background-repeat: repeat;
+  background-size: 100%;
+
+  object-fit: cover;
 }

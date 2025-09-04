@@ -32,8 +32,21 @@ function ChatPage() {
   return (
     <div className="w-screen h-screen bg-[#1c1c1c] flex">
       <SideBar />
-      <div className="flex-1 text-white  p-4">
-        <div className="h-full mx-auto max-w-4xl flex flex-col">
+      <div className="flex-1 text-white chatBackground  relative overflow-hidden p-4 ">
+        {/* <img
+          src="/bg.svg"
+          className="absolute left-0 to-0 h-full w-full"
+          alt=""
+          style={{
+            zIndex: 0,
+          }}
+        /> */}
+        <div
+          className="h-full mx-auto max-w-4xl flex flex-col"
+          style={{
+            zIndex: 1,
+          }}
+        >
           {/* //* Chat area */}
           <ChatArea />
           {/* Inputbox */}
@@ -42,6 +55,9 @@ function ChatPage() {
             onSubmit={(e) => {
               e.preventDefault();
               mutate(value);
+            }}
+            style={{
+              zIndex: 1,
             }}
           >
             <textarea
