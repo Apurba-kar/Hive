@@ -122,6 +122,8 @@ export const register = async (req, res) => {
       picture,
     });
 
+    // create a default teamspace for the user
+
     const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRES_IN,
     });

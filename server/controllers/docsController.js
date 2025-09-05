@@ -3,8 +3,19 @@ import Teamspace from "../models/Teamspace.js";
 import { getAllDocsWithContent } from "../services/googleDocs.js";
 import { oauth2Client } from "../utils/oauth2Client.js";
 
+const getAccessToken = async (refreshToken) => {
+  const res = await axios.post("https://oauth2.googleapis.com/token", {
+    client_id: oauth2Client.client_id,
+    client_secret: oauth2Client.client_secret,
+    refresh_token: refreshToken,
+    grant_type: "refresh_token",
+  });
+  return res.data.access_token;
+};
+
 export const fetchAndSaveDocs = async (req, res) => {
-  const { teamspaceId } = req.body;
+  const { code, state } = req.query;
+  const teamspaceId = state;
 
   const myTeamspace = await Teamspace.findById(teamspaceId);
 
@@ -14,20 +25,38 @@ export const fetchAndSaveDocs = async (req, res) => {
   }
 
   try {
-    const response = await axios.post("https://oauth2.googleapis.com/token", {
-      client_id: oauth2Client.client_id,
-      client_secret: oauth2Client.client_secret,
-      refresh_token: refToken,
-      grant_type: "refresh_token",
+    const tokenResponse = await axios.post(
+      "https://oauth2.googleapis.com/token",
+      {
+        code,
+        client_id: oauth2Client.client_id,
+        client_secret: oauth2Client.client_secret,
+        redirect_uri: oauth2Client.redirect_uri,
+        grant_type: "authorization_code",
+      }
+    );
+    const { refresh_token } = tokenResponse.data;
+    if (!refresh_token) {
+      return res.status(400).send(" No refresh token returned by Google");
+    }
+    // Save refresh token in DB
+    await Teamspace.findByIdAndUpdate(teamspaceId, {
+      $set: {
+        "google.refreshToken": refresh_token,
+      },
     });
-    const { access_token: accessToken } = response.data;
-    const results = await getAllDocsWithContent(accessToken);
 
-    res.status(200).json({
-      status: "success",
-      docs: results, // Store this in pinecone
-    });
+    // Use refresh token → access token
+    const accessToken = await getAccessToken(refresh_token);
+
+    // Fetch Google Docs and their content
+    const results = await getAllDocsWithContent(accessToken);
+    //save these docs in pinecone
+
+    // send response
+    res.send("Google Docs fetched and saved successfully!");
   } catch (err) {
+    console.error("Google OAuth Error:", err.message);
     res.status(500).json({ error: "Failed to refresh token" });
   }
 };

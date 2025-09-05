@@ -8,9 +8,8 @@ const teamSpaceSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
-    googleRefreshToken: {
-      type: String,
-      default: "",
+    google: {
+      refreshToken: { type: String, default: "" },
     },
     notion: {
       accessToken: { type: String, default: "" },
