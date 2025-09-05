@@ -99,12 +99,13 @@ export const refreshToken = async (req, res) => {
 };
 
 export const register = async (req, res) => {
-  console.log(req.body);
-  const email = req.body.email;
-  const password = req.body.password;
-  const passwordConfirm = req.body.passwordConfirm;
-  const username = req.body.username;
-  const picture = req.body.picture || null;
+  const {
+    email,
+    password,
+    passwordConfirm,
+    username,
+    picture = null,
+  } = req.body;
   try {
     if (!email || !password || !passwordConfirm || !username) {
       return res.status(400).json({ message: "All fields are required" });
@@ -188,12 +189,13 @@ export const login = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-  res.cookie("jwt", "loggedout", {
+  res.clearCookie("jwt");
+  /* res.cookie("jwt", "loggedout", {
     expires: new Date(Date.now() + 10 * 1000),
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
-  });
+  });*/
   res.status(200).json({
     status: "success",
     message: "User logged out successfully",
