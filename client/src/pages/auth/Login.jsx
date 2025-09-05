@@ -1,16 +1,17 @@
 import { useForm } from "react-hook-form";
 import Google from "./Google";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { handleLogin } from "../../api/auth";
 
 function Login() {
   const { handleSubmit, register } = useForm();
-
+  const navigate = useNavigate();
   const { mutate: loginMutate, isPending } = useMutation({
     mutationFn: handleLogin,
     onSuccess: () => {
       alert("success");
+      navigate("/chat", { replace: true });
     },
     onError: (err) => {
       alert(err.message);

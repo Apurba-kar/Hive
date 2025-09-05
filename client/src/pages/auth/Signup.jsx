@@ -1,11 +1,11 @@
 import Google from "./Google";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { handleSignup } from "../../api/auth";
 function Signup() {
   const { handleSubmit, register } = useForm();
-
+  const navigate = useNavigate();
   const {
     mutate: signupMutate,
     isPending,
@@ -14,6 +14,7 @@ function Signup() {
     mutationFn: handleSignup,
     onSuccess: () => {
       alert("success");
+      navigate("/chat", { replace: true });
     },
     onError: (err) => {
       alert(err.message);
