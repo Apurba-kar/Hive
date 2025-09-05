@@ -2,15 +2,9 @@ import axios from "axios";
 import dotenv from "dotenv";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
-import { getAllDocsWithContent } from "../services/googleDocs.js";
+import { oauth2Client } from "../utils/oauth2Client.js";
 
 dotenv.config();
-
-const oauth2Client = {
-  client_id: process.env.GOOGLE_OAUTH_CLIENT_ID,
-  client_secret: process.env.GOOGLE_OAUTH_CLIENT_SECRET,
-  redirect_uri: "http://localhost:5173",
-};
 
 export const googleAuth = async (req, res) => {
   try {
@@ -28,8 +22,6 @@ export const googleAuth = async (req, res) => {
     );
 
     const { access_token, refresh_token, expires_in } = tokenResponse.data;
-
-    // console.log(refresh_token);
 
     const userInfoResponse = await axios.get(
       "https://www.googleapis.com/oauth2/v2/userinfo",
@@ -72,31 +64,33 @@ export const googleAuth = async (req, res) => {
   }
 };
 
-export const refreshToken = async (req, res) => {
-  try {
-    const { refresh_token } = req.body;
+// NOT Working
 
-    if (!refresh_token) {
-      return res.status(400).json({ error: "Missing refresh token" });
-    }
+// export const refreshToken = async (req, res) => {
+//   try {
+//     const { refresh_token } = req.body;
 
-    const response = await axios.post("https://oauth2.googleapis.com/token", {
-      client_id: oauth2Client.client_id,
-      client_secret: oauth2Client.client_secret,
-      refresh_token,
-      grant_type: "refresh_token",
-    });
-    const { access_token: accessToken } = response.data;
-    const results = await getAllDocsWithContent(accessToken);
+//     if (!refresh_token) {
+//       return res.status(400).json({ error: "Missing refresh token" });
+//     }
 
-    res.status(200).json({
-      status: "success",
-      docs: results,
-    });
-  } catch (err) {
-    res.status(500).json({ error: "Failed to refresh token" });
-  }
-};
+//     const response = await axios.post("https://oauth2.googleapis.com/token", {
+//       client_id: oauth2Client.client_id,
+//       client_secret: oauth2Client.client_secret,
+//       refresh_token,
+//       grant_type: "refresh_token",
+//     });
+//     const { access_token: accessToken } = response.data;
+//     const results = await getAllDocsWithContent(accessToken);
+
+//     res.status(200).json({
+//       status: "success",
+//       docs: results,
+//     });
+//   } catch (err) {
+//     res.status(500).json({ error: "Failed to refresh token" });
+//   }
+// };
 
 export const register = async (req, res) => {
   const {
