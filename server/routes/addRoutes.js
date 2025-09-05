@@ -1,5 +1,5 @@
 import express from "express";
-import { protectRoute } from "../middleware/authMiddleware.js";
+import { protectRoute } from "../middlewares/authMiddlewares.js";
 import { fetchAndSaveDocs } from "../controllers/docsController.js";
 import { addNotion, callbackNotion } from "../controllers/notionController.js";
 

@@ -1,6 +1,6 @@
 import axios from "axios";
 import Teamspace from "../models/Teamspace.js";
-import { getAllDocsWithContent } from "../services/googleDocs";
+import { getAllDocsWithContent } from "../services/googleDocs.js";
 import { oauth2Client } from "../utils/oauth2Client.js";
 
 export const fetchAndSaveDocs = async (req, res) => {

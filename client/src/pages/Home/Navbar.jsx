@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Navbar() {
   return (
     <nav className=" bg-amber-00 flex  justify-between">
@@ -14,17 +16,21 @@ function Navbar() {
         </h1>
       </div>
       <div className="group_2  flex gap-4 py-1">
-        <button
-          className="bg-[#1c1c1c] text-white  px-5 text-xl rounded-lg"
+        <Link
+          to={"/signup"}
+          className="bg-[#1c1c1c] text-white hover:bg-[#1c1c1c]/80 flex items-center px-5 text-xl rounded-lg"
           style={{
             boxShadow: "0 0 0 0.5px #ff9737",
           }}
         >
           Sign up
-        </button>
-        <button className=" px-5 text-xl rounded-lg bg-[#ff9737]">
+        </Link>
+        <Link
+          to={"/login"}
+          className="flex items-center px-5 text-xl rounded-lg bg-[#ff9737] hover:bg-[#ff9737]/80"
+        >
           Log in
-        </button>
+        </Link>
       </div>
     </nav>
   );

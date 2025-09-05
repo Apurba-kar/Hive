@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import SideBar from "./SideBar";
+import SideBar from "./Sidebar/SideBar";
 import { ArrowUp } from "lucide-react";
 import ChatArea from "./ChatArea";
 import { useMutation } from "@tanstack/react-query";

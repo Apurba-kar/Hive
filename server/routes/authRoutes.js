@@ -2,7 +2,6 @@ import {
   googleAuth,
   login,
   logout,
-  refreshToken,
   register,
 } from "../controllers/authController.js";
 import express from "express";
@@ -22,6 +21,6 @@ router.get("/me", protectRoute, (req, res) => {
   });
 });
 
-router.post("/google/refresh", refreshToken);
+// router.post("/google/refresh", refreshToken);
 
 export default router;

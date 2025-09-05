@@ -1,6 +1,6 @@
 import express from "express";
 import fetch from "node-fetch";
-import Teamspace from "../models/Teamspace";
+import Teamspace from "../models/Teamspace.js";
 
 const router = express.Router();
 
