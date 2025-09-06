@@ -5,23 +5,27 @@ import ChatArea from "./ChatArea";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import { fetchMessages, postMessage } from "../../api/query";
+import Up from "./Nothing/Up";
+import Down from "./Nothing/Down";
 
-const tabs = ["All", "Notion", "Docs", "Slack"];
+const tabs = ["all", "notion", "docs"];
 
 function ChatPage() {
   const [value, setValue] = useState("");
-  const [activeTab, setActiveTab] = useState("All");
+  const [activeTab, setActiveTab] = useState("all");
   const [pendingMessage, setPendingMessage] = useState(null);
   const textareaRef = useRef(null);
   const { teamspaceId } = useParams();
   const queryClient = useQueryClient();
+
   const { data: messages = [], isLoading: isFetching } = useQuery({
     queryKey: ["messages"],
     queryFn: fetchMessages,
   });
+
   const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (message) => {
-      await postMessage(message, teamspaceId);
+      await postMessage(message, teamspaceId, activeTab);
     },
     onSuccess: () => {
       setValue("");
@@ -61,18 +65,25 @@ function ChatPage() {
           style={{ zIndex: 1 }}
         >
           {/* Chat area */}
-          <ChatArea
-            isLoading={isLoading}
-            pendingMessage={pendingMessage}
-            isFetching={isFetching}
-            messages={messages}
-          />
+          {!messages.length && !isFetching ? (
+            <Up />
+          ) : (
+            <ChatArea
+              isLoading={isLoading}
+              pendingMessage={pendingMessage}
+              isFetching={isFetching}
+              messages={messages}
+            />
+          )}
 
           {/* Inputbox */}
           <form
-            className="inputBox w-full flex flex-col rounded-2xl p-3 bg-[#1c1c1c] shadow-lg"
+            className="inputBox w-full flex flex-col rounded-2xl p-3 bg-[#1c1c1c] "
             onSubmit={handleSubmit}
-            style={{ zIndex: 1 }}
+            style={{
+              zIndex: 1,
+              boxShadow: "0 0 6px rgba(255, 132, 18,0.5)",
+            }}
           >
             <textarea
               ref={textareaRef}
@@ -98,7 +109,7 @@ function ChatPage() {
                     className={`px-4 py-1 text-sm rounded-2xl cursor-pointer transition ${
                       activeTab === item
                         ? "bg-[#603b19] border border-[#915116] text-white"
-                        : "bg-[#333] border border-[#444] text-gray-300 hover:bg-[#444]"
+                        : "bg-[#333] border border-[#333] text-gray-300 hover:bg-[#444]"
                     }`}
                     key={index}
                   >
@@ -121,6 +132,8 @@ function ChatPage() {
               </button>
             </div>
           </form>
+
+          {!messages.length && !isFetching && <Down />}
         </div>
       </div>
     </div>

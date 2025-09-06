@@ -1,7 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
-import { Command, Ellipsis, FileText, Plus } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  Command,
+  Ellipsis,
+  FileText,
+  Plus,
+  SendHorizontal,
+} from "lucide-react";
 import { useEffect, useState } from "react";
-import { fetchTeamspaces } from "../../../api/teamspace";
+import { addMemberToTeamspace, fetchTeamspaces } from "../../../api/teamspace";
 import { useParams } from "react-router-dom";
 
 function Teamspace({ isCollapsed }) {
@@ -125,26 +131,7 @@ function TeamspaceItem({ item, isCollapsed, index }) {
 
           {/* Dropdown menu */}
           {isMenuOpen && !isCollapsed && (
-            <div className="absolute right-1 top-9 z-50 w-4/5 bg-[#333] rounded-lg p-2 flex flex-col gap-1 transition-opacity duration-200">
-              {item.members.map((member, index) => (
-                <div key={index} className="flex gap-2">
-                  <div className="w-6 h-6 bg-[#4a4a4a] rounded flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#ff8412] font-medium text-sm">
-                      {member.username[0].toUpperCase()}
-                    </span>
-                  </div>
-                  {member.username}
-                </div>
-              ))}
-
-              {/* Add members option */}
-              <div className="flex gap-2 text-[#777] cursor-pointer hover:text-[#979797]">
-                <div className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0">
-                  <Plus size={20} />
-                </div>
-                Add Members
-              </div>
-            </div>
+            <Dropdown item={item} setIsMenuOpen={setIsMenuOpen} />
           )}
         </div>
 
@@ -164,25 +151,118 @@ function TeamspaceItem({ item, isCollapsed, index }) {
                   : "fadeInForIconInActive"
               }`}
             />
-            <a
-              href={
-                item?.notion?.refreshToken
-                  ? ""
-                  : `https://api.notion.com/v1/oauth/authorize?owner=user&client_id=25ed872b-594c-8048-9783-00374e9e6b4f&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fnotion%2Fcallback&state=${teamspaceId}`
-              }
-            >
+            {!item?.notion?.refreshToken ? (
+              <a
+                href={`https://api.notion.com/v1/oauth/authorize?owner=user&client_id=25ed872b-594c-8048-9783-00374e9e6b4f&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fnotion%2Fcallback&state=${teamspaceId}`}
+              >
+                <img
+                  src="/notion.svg"
+                  className={`w-5 h-5 scale-130 fadeInForIcon opacity-50 duration-200 fadeInForIconInActive`}
+                />
+              </a>
+            ) : (
               <img
                 src="/notion.svg"
-                className={`w-5 h-5 scale-130 fadeInForIcon duration-200  ${
-                  item.notion?.refreshToken
+                className={`w-5 h-5 scale-130 fadeInForIcon duration-200 ${
+                  item?.notion?.refreshToken
                     ? "fadeInForIconActive"
                     : "fadeInForIconInActive"
                 }`}
               />
-            </a>
+            )}
           </div>
         )}
       </div>
     </li>
+  );
+}
+
+function Dropdown({ item, setIsMenuOpen }) {
+  const { teamspaceId } = useParams();
+  const [addingMember, setAddingMember] = useState(false);
+  const [newMember, setNewMember] = useState("");
+  const { isPending, data, mutate } = useMutation({
+    mutationFn: (email) => addMemberToTeamspace(teamspaceId, email),
+    onSuccess: () => {
+      alert("form submitted");
+      setIsMenuOpen(false);
+    },
+  });
+  const handleAddMember = () => {
+    setAddingMember(true);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    mutate(newMember);
+  };
+
+  // const handleKeyDown = (e) => {
+  //   if (e.key === "Enter" && newMember.trim() !== "") {
+  //     // 🔹 Add your logic to actually add the member
+  //     console.log("New member:", newMember);
+
+  //     // Reset state
+  //     setNewMember("");
+  //     setAddingMember(false);
+  //   } else if (e.key === "Escape") {
+  //     // Cancel on Escape
+  //     setAddingMember(false);
+  //     setNewMember("");
+  //   }
+  // };
+
+  return (
+    <div className="absolute right-1 top-9 z-50 w-4/5 bg-[#333] rounded-lg p-2 flex flex-col gap-1 transition-opacity duration-200">
+      {item.members.map((member, index) => (
+        <div key={index} className="flex gap-2">
+          <div className="w-6 h-6 bg-[#4a4a4a] rounded flex items-center justify-center flex-shrink-0">
+            <span className="text-[#ff8412] font-medium text-sm">
+              {member.username[0].toUpperCase()}
+            </span>
+          </div>
+          {member.username}
+        </div>
+      ))}
+
+      {/* Add members option / input */}
+      {!addingMember ? (
+        <div
+          className="flex gap-2 text-[#777] cursor-pointer hover:text-[#979797]"
+          onClick={handleAddMember}
+        >
+          <div className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0">
+            <Plus size={20} />
+          </div>
+          Add Members
+        </div>
+      ) : (
+        <form
+          className="bg-[#444] text-white h-8 rounded flex justify-between items-center"
+          onSubmit={handleSubmit}
+        >
+          <input
+            type="email"
+            required={true}
+            value={newMember}
+            onChange={(e) => setNewMember(e.target.value)}
+            // onKeyDown={handleKeyDown}
+            placeholder="Enter email"
+            autoFocus
+            disabled={isPending}
+            className="bg-[#444] text-white pl-1 h-8 border-none rounded w-95/100 outline-none"
+          />
+          <button className="relative" disabled={isPending}>
+            {isPending ? (
+              <div className="absolute top-0 left-0 w-full h-full bg-[#444] rounded flex items-center justify-center">
+                <div className="w-6 h-6 border-b-2 border-white rounded-full animate-spin"></div>
+              </div>
+            ) : (
+              <SendHorizontal className="w-6" />
+            )}
+          </button>
+        </form>
+      )}
+    </div>
   );
 }

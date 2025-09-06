@@ -118,7 +118,9 @@ function Signup() {
           <div
             className={`h-full w-full z-10 absolute top-0 left-0 bg-black/10`}
           ></div>
-          <div className="flex-1 z-10"></div>
+          <div className="flex-1 z-10 overflow-hidden flex justify-center items-center  ">
+            <img src="/extraction.png" className="h-100/100" alt="" />{" "}
+          </div>
           <div className="pb-6  text-center text-5xl text-white/60 z-10">
             <span className="text-orange-500/80">One search</span> across every{" "}
             <br />

@@ -1,6 +1,8 @@
 import fetch from "node-fetch";
 
-async function getAllPagesAndTexts(token) {
+export async function getAllPagesAndTexts(token) {
+  console.log(token);
+
   let pages = [];
   let cursor;
 
@@ -65,6 +67,9 @@ async function getAllPagesAndTexts(token) {
 
   // Step 3: Combine results
   const results = [];
+
+  console.log(pages);
+
   for (const page of pages) {
     const pageText = await getAllText(page.id);
     results.push({

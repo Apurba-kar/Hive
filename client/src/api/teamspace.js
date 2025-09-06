@@ -12,3 +12,18 @@ export const fetchTeamspaces = async () => {
     throw new Error("Failed to fetch teamspaces");
   }
 };
+
+export const addMemberToTeamspace = async (teamspaceId, email) => {
+  try {
+    const { data } = await axios.post(
+      `/api/teamspace/${teamspaceId}/add-member`,
+      {
+        email,
+      }
+    );
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Failed to add member to teamspace");
+  }
+};
