@@ -1,6 +1,7 @@
 import axios from "axios";
 import dotenv from "dotenv";
 import User from "../models/User.js";
+import Teamspace from "../models/Teamspace.js";
 import jwt from "jsonwebtoken";
 import { oauth2Client } from "../utils/oauth2Client.js";
 import Teamspace from "../models/Teamspace.js";
@@ -56,6 +57,13 @@ export const googleAuth = async (req, res) => {
     } else {
       console.log("user does not exist");
       const newUser = await User.create(user);
+      defaultTeamspace = await Teamspace.create({
+        name: `${newUser.username}'s Teamspace`,
+        members: [newUser._id],
+        owner: newUser._id,
+        google: { refreshToken: refresh_token },
+      });
+      console.log(defaultTeamspace);
     }
 
     console.log("access_token", access_token);
@@ -138,10 +146,7 @@ export const register = async (req, res) => {
       members: [newUser._id],
       owner: newUser._id,
     };
-
     await Teamspace.create(defaultTeamspace);
-
-    console.log("Teamspace created...");
 
     const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRES_IN,
