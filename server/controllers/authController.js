@@ -9,6 +9,8 @@ dotenv.config();
 export const googleAuth = async (req, res) => {
   try {
     const { code } = req.body;
+    console.log(code);
+    console.log(oauth2Client);
 
     const tokenResponse = await axios.post(
       "https://oauth2.googleapis.com/token",
@@ -44,14 +46,18 @@ export const googleAuth = async (req, res) => {
     };
 
     const existingUser = await User.findOne({ email });
+    console.log(existingUser);
 
     if (existingUser) {
+      console.log("user exists");
       existingUser.googleRefreshToken = refresh_token;
       await existingUser.save();
     } else {
-      // console.log(user);
+      console.log("user does not exist");
       const newUser = await User.create(user);
     }
+
+    console.log("access_token", access_token);
 
     res.json({
       access_token,
