@@ -1,6 +1,7 @@
 import express from "express";
 import fetch from "node-fetch";
 import Teamspace from "../models/Teamspace.js";
+import { getAllPagesAndTexts } from "../services/notion.js";
 
 const router = express.Router();
 
@@ -8,16 +9,16 @@ const NOTION_CLIENT_ID = process.env.NOTION_OAUTH_CLIENT_ID;
 const NOTION_CLIENT_SECRET = process.env.NOTION_OAUTH_CLIENT_SECRET;
 const REDIRECT_URI = process.env.NOTION_REDIRECT_URI;
 
-// STEP 1: Redirect user to Notion
-export const addNotion = async (req, res) => {
-  const { teamspaceId } = req.params;
+// // STEP 1: Redirect user to Notion
+// export const addNotion = async (req, res) => {
+//   const { teamspaceId } = req.params;
 
-  const url = `https://api.notion.com/v1/oauth/authorize?client_id=${NOTION_CLIENT_ID}&response_type=code&owner=user&redirect_uri=${encodeURIComponent(
-    REDIRECT_URI
-  )}&state=${teamspaceId}`;
+//   const url = `https://api.notion.com/v1/oauth/authorize?client_id=${NOTION_CLIENT_ID}&response_type=code&owner=user&redirect_uri=${encodeURIComponent(
+//     REDIRECT_URI
+//   )}&state=${teamspaceId}`;
 
-  res.redirect(url);
-};
+//   res.redirect(url);
+// };
 
 // STEP 2: Callback (Notion sends back ?code=...)
 export const callbackNotion = async (req, res) => {
@@ -56,11 +57,35 @@ export const callbackNotion = async (req, res) => {
     // Update Teamspace with Notion credentials
     await Teamspace.findByIdAndUpdate(teamspaceId, {
       $set: {
-        "notion.accessToken": data.access_token,
+        "notion.refreshToken": data.refresh_token,
         "notion.workspaceId": data.workspace_id || "",
         "notion.botId": data.bot_id || "",
       },
     });
+
+    // use refresh token to get access token
+    const res = await fetch("https://api.notion.com/v1/oauth/token", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization:
+          "Basic " +
+          Buffer.from(
+            process.env.NOTION_CLIENT_ID +
+              ":" +
+              process.env.NOTION_CLIENT_SECRET
+          ).toString("base64"),
+      },
+      body: JSON.stringify({
+        grant_type: "refresh_token",
+        refresh_token: data.refresh_token,
+      }),
+    });
+
+    const newTokens = await response.json();
+
+    // Fetch Notion pages and their content
+    const results = await getAllPagesAndTexts(newTokens.access_token);
 
     res.send(` Notion connected successfully to Teamspace ${teamspaceId}!`);
   } catch (err) {

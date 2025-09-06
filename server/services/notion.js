@@ -1,7 +1,10 @@
-async function getAllPages(token) {
-  let results = [];
+import fetch from "node-fetch";
+
+async function getAllPagesAndTexts(token) {
+  let pages = [];
   let cursor;
 
+  // Step 1: Fetch all pages
   do {
     const res = await fetch("https://api.notion.com/v1/search", {
       method: "POST",
@@ -17,47 +20,61 @@ async function getAllPages(token) {
     });
 
     const data = await res.json();
-    results = results.concat(data.results);
+    pages = pages.concat(data.results);
     cursor = data.next_cursor;
   } while (cursor);
 
-  return results.map((p) => p.id);
-}
+  // Step 2: For each page, fetch text
+  async function getAllText(blockId) {
+    let textContent = [];
+    let cursor;
 
-async function getAllText(blockId, token) {
-  let textContent = [];
-  let cursor;
+    do {
+      const res = await fetch(
+        `https://api.notion.com/v1/blocks/${blockId}/children?page_size=100${
+          cursor ? "&start_cursor=" + cursor : ""
+        }`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Notion-Version": "2022-06-28",
+          },
+        }
+      );
 
-  do {
-    const res = await fetch(
-      `https://api.notion.com/v1/blocks/${blockId}/children?page_size=100${
-        cursor ? "&start_cursor=" + cursor : ""
-      }`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Notion-Version": "2022-06-28",
-        },
+      const data = await res.json();
+
+      for (const block of data.results) {
+        if (block[block.type]?.rich_text) {
+          const text = block[block.type].rich_text
+            .map((rt) => rt.plain_text)
+            .join(" ");
+          if (text.trim()) textContent.push(text);
+        }
+        if (block.has_children) {
+          const childText = await getAllText(block.id);
+          if (childText) textContent.push(childText);
+        }
       }
-    );
 
-    const data = await res.json();
+      cursor = data.next_cursor;
+    } while (cursor);
 
-    for (const block of data.results) {
-      if (block[block.type]?.rich_text) {
-        const text = block[block.type].rich_text
-          .map((rt) => rt.plain_text)
-          .join(" ");
-        if (text.trim()) textContent.push(text);
-      }
-      if (block.has_children) {
-        const childText = await getAllText(block.id, token);
-        if (childText) textContent.push(childText);
-      }
-    }
+    return textContent.join("\n");
+  }
 
-    cursor = data.next_cursor;
-  } while (cursor);
+  // Step 3: Combine results
+  const results = [];
+  for (const page of pages) {
+    const pageText = await getAllText(page.id);
+    results.push({
+      pageId: page.id,
+      title: page.properties?.title
+        ? page.properties.title.title.map((t) => t.plain_text).join(" ")
+        : "(Untitled)",
+      text: pageText || "(No text found)",
+    });
+  }
 
-  return textContent.join("\n");
+  return results;
 }

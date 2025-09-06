@@ -25,7 +25,6 @@ router.get("/google/callback", fetchAndSaveDocs);
 // router.post("/docs", fetchAndSaveDocs);
 
 // Notion connection route
-// router.get("/notion/:teamspaceId", addNotion);
 router.get("/notion/callback", callbackNotion);
 
 export default router;
