@@ -2,6 +2,7 @@ import express from "express";
 import { protectRoute } from "../middlewares/authMiddlewares.js";
 import Teamspace from "../models/Teamspace.js";
 import User from "../models/User.js";
+import { chat } from "googleapis/build/src/apis/chat/index.js";
 
 const router = express.Router();
 
@@ -46,9 +47,14 @@ router.post("/", async (req, res) => {
     members: [],
     owner: req.user._id,
   });
+  const newchat = await chat.create({
+    teamspaceId: teamspace._id,
+    ownerId: req.user._id,
+    messages: [],
+  });
   res.status(201).json({
     status: "success",
-    data: teamspace,
+    data: { teamspace, newchat },
   });
 });
 
@@ -68,10 +74,15 @@ router.post("/:teamspaceId/add-member", async (req, res) => {
     { $push: { members: user._id } },
     { new: true }
   );
+  const newchat = await chat.create({
+    teamspaceId: teamspace._id,
+    ownerId: req.user._id,
+    messages: [],
+  });
   res.status(200).json({
     status: "success",
     message: "Member added to teamspace",
-    data: teamspace,
+    data: { teamspace, newchat },
   });
 });
 
