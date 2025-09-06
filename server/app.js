@@ -1,6 +1,7 @@
 import express from "express";
 import authRoutes from "./routes/authRoutes.js";
 import addRoutes from "./routes/addRoutes.js";
+import teamspace from "./routes/teamspaceRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -17,6 +18,7 @@ app.use(
 
 app.use("/api/auth", authRoutes);
 // app.use("/api/add", addRoutes);
+// app.use("/api/teamspace", teamspace);
 app.use("/api/input", (req, res) => {
   res.status(200).json({
     message: "got it",

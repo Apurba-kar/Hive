@@ -39,6 +39,18 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    teamspaces: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Teamspace",
+      },
+    ],
+    collaborations: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Teamspace",
+      },
+    ],
   },
   {
     timestamps: true,

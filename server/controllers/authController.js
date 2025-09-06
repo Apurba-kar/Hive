@@ -56,10 +56,11 @@ export const googleAuth = async (req, res) => {
     } else {
       console.log("user does not exist");
       const newUser = await User.create(user);
-      defaultTeamspace = await Teamspace.create({
+      const defaultTeamspace = await Teamspace.create({
         name: `${newUser.username}'s Teamspace`,
-        members: [newUser._id],
+        members: [],
         owner: newUser._id,
+        googleRefreshToken: refresh_token,
       });
       console.log(defaultTeamspace);
     }
@@ -138,7 +139,7 @@ export const register = async (req, res) => {
     // create a default teamspace for the user
     const defaultTeamspace = {
       name: `${username}'s Teamspace`,
-      members: [newUser._id],
+      members: [],
       owner: newUser._id,
     };
     await Teamspace.create(defaultTeamspace);
