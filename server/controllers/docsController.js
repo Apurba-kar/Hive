@@ -14,9 +14,9 @@ const getAccessToken = async (refreshToken) => {
 };
 
 export const fetchAndSaveDocs = async (req, res) => {
-  // return res.status(200).json({
-  //   status: "success",
-  // });
+  return res.status(200).json({
+    status: "success",
+  });
   // const { code, state } = req.query;
   // const teamspaceId = state;
   // const refresh_token =
