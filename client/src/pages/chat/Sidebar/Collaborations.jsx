@@ -1,19 +1,41 @@
-import { CircleSmall, Command, Ellipsis, FileText, Plus } from "lucide-react";
+import {
+  CircleSmall,
+  Command,
+  Ellipsis,
+  FileText,
+  MessageCircle,
+  Plus,
+} from "lucide-react";
+import { fetchTeamspaces } from "../../../api/teamspace";
+import { useQuery } from "@tanstack/react-query";
 function Collaborations({ isCollapsed }) {
-  // if (true) {
-  //   return (
-  //     <div className="flex-1 py-2 px-[10px] ">
-  //       <div className="w-full h-full  rounded-lg">
-  //         <div className="bg-[#4f4f4f] h-9 rounded animate-pulse"></div>
-  //         <div className="bg-[#4f4f4f] h-9 mt-2 rounded animate-pulse"></div>
-  //       </div>
-  //     </div>
-  //   );
-  // }
+  const { data, isLoading } = useQuery({
+    queryKey: ["teamspaces"],
+    queryFn: fetchTeamspaces,
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex-1 py-2 px-[10px] ">
+        <div className="w-full h-full  rounded-lg">
+          <div className="bg-[#4f4f4f] h-9 rounded animate-pulse"></div>
+          <div className="bg-[#4f4f4f] h-9 mt-2 rounded animate-pulse"></div>
+        </div>
+      </div>
+    );
+  }
+
+  console.log(data);
+
+  const collaborations = data?.collaborations;
 
   return (
-    <nav className="flex-1 py-4 px-[10px]">
-      <div className=" text-lg text-white mb-2">
+    <nav
+      className={`${
+        collaborations.length == 0 && " flex flex-col"
+      } flex-1  py-4 px-[10px]`}
+    >
+      <div className={` text-lg text-white mb-2 `}>
         <div
           href="#"
           className={`
@@ -23,11 +45,16 @@ function Collaborations({ isCollapsed }) {
                       ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
                     `}
         >
-          <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
-            <Command size={20} />
+          <div className="flex-shrink-0 flex items-center justify-center w-6 h-6">
+            {/* <Command size={20} /> */}
+            <img
+              src="/collaborationIcon.svg"
+              alt=""
+              className="text-white h-12 w-12"
+            />
           </div>
           <span
-            className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
+            className={`font-medium transition-all duration-300 text- overflow-hidden whitespace-nowrap ${
               isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
             }`}
           >
@@ -35,14 +62,14 @@ function Collaborations({ isCollapsed }) {
           </span>
         </div>
       </div>
-
-      <ul className="space-y-2">
-        {collaborations.map((item, index) => {
-          return (
-            <li key={index}>
-              <a
-                href="#"
-                className={`
+      {collaborations.length ? (
+        <ul className="space-y-2">
+          {collaborations.map((item, index) => {
+            return (
+              <li key={index}>
+                <a
+                  href="#"
+                  className={`
                       flex items-center rounded-lg
                       transition-all duration-200
                       ${
@@ -52,22 +79,32 @@ function Collaborations({ isCollapsed }) {
                       }
                       ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
                     `}
-              >
-                <div className="flex-shrink-0 flex items-center justify-center w-5 h-5 scale-140">
-                  <img src="/chatIcon.svg" className="w-full opacity-80" />
-                </div>
-                <span
-                  className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
-                    isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
-                  }`}
                 >
-                  {item.name}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+                  <div className="flex-shrink-0 flex items-center justify-center w-5 h-5 scale-140">
+                    <img src="/chatIcon.svg" className="w-full opacity-80" />
+                  </div>
+                  <span
+                    className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
+                      isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+                    }`}
+                  >
+                    {item.name}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <div
+          className={`text-center  text-white/60 mt-2 flex flex-col items-center flex-1 fadeIn font-medium ${
+            isCollapsed ? " hidden" : ""
+          }`}
+        >
+          <MessageCircle className="my-2" size={30} />
+          You are not part of any collaborations yet
+        </div>
+      )}
     </nav>
   );
 }

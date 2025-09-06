@@ -6,14 +6,15 @@ import { useParams } from "react-router-dom";
 
 function Teamspace({ isCollapsed }) {
   //call backend
-  const { data: myTeamspaces, isLoading } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["teamspaces"],
     queryFn: fetchTeamspaces,
   });
 
+  const myTeamspaces = data?.myTeamspaces;
   // console.log(data);
 
-  console.log(isLoading);
+  // console.log(isLoading);
 
   // const {myTeamspaces}= data
   if (isLoading) {
@@ -41,7 +42,8 @@ function Teamspace({ isCollapsed }) {
                     `}
         >
           <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
-            <Command size={20} />
+            {/* <Command size={20} /> */}
+            <img src="/spaceIcon.svg" alt="" className="text-white h-7 w-7" />
           </div>
           <span
             className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
@@ -65,56 +67,6 @@ function Teamspace({ isCollapsed }) {
 
 export default Teamspace;
 
-const { collaborations } = {
-  myTeamspaces: [
-    {
-      _id: "1",
-      name: "My workspace 01",
-      active: true,
-      members: [
-        {
-          _id: "1",
-          username: "John Doe",
-        },
-        {
-          _id: "2",
-          username: "Jane Doe",
-        },
-      ],
-    },
-    {
-      _id: "2",
-      name: "My workspace 02",
-      active: false,
-      members: [
-        {
-          _id: "1",
-          username: "John Doe",
-        },
-        {
-          _id: "3",
-          username: "Bob Smith",
-        },
-      ],
-    },
-  ],
-  collaborations: [
-    {
-      _id: "1",
-      name: "Collaboration 01",
-      members: [
-        {
-          _id: "1",
-          username: "John Doe",
-        },
-        {
-          _id: "4",
-          username: "Alice Johnson",
-        },
-      ],
-    },
-  ],
-};
 function TeamspaceItem({ item, isCollapsed, index }) {
   const { teamspaceId } = useParams();
 
@@ -206,16 +158,28 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             <img
               src="/file.svg"
               alt=""
-              className={`w-4 scale-110 ${
-                item.google.refreshToken ? "opacity-100" : "opacity-50"
+              className={`w-4 scale-110  ${
+                item.google.refreshToken
+                  ? "fadeInForIconActive"
+                  : "fadeInForIconInActive"
               }`}
             />
-            <img
-              src="/notion.svg"
-              className={`w-5 h-5 scale-130  ${
-                item.notion?.refreshToken ? "opacity-100" : "opacity-50"
-              }`}
-            />
+            <a
+              href={
+                item?.notion?.refreshToken
+                  ? ""
+                  : `https://api.notion.com/v1/oauth/authorize?owner=user&client_id=25ed872b-594c-8048-9783-00374e9e6b4f&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fnotion%2Fcallback&state=${teamspaceId}`
+              }
+            >
+              <img
+                src="/notion.svg"
+                className={`w-5 h-5 scale-130 fadeInForIcon duration-200  ${
+                  item.notion?.refreshToken
+                    ? "fadeInForIconActive"
+                    : "fadeInForIconInActive"
+                }`}
+              />
+            </a>
           </div>
         )}
       </div>

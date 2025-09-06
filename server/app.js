@@ -18,7 +18,7 @@ app.use(
 
 app.use("/api/auth", authRoutes);
 app.use("/api/chat", chatRoutes);
-// app.use("/api/add", addRoutes);
+app.use("/api/add", addRoutes);
 app.use("/api/teamspace", teamspaceRoutes);
 app.use("/api/input", (req, res) => {
   res.status(200).json({

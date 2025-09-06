@@ -6,7 +6,7 @@ export const fetchTeamspaces = async () => {
     // const { teamspaces } = data;
 
     console.log(data);
-    return data.myTeamspaces;
+    return data;
   } catch (error) {
     console.error(error);
     throw new Error("Failed to fetch teamspaces");

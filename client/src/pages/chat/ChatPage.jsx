@@ -25,8 +25,8 @@ function ChatPage() {
     },
     onSuccess: () => {
       setValue("");
-      setPendingMessage(null);
       queryClient.invalidateQueries(["messages"]);
+      setPendingMessage(null);
     },
     onError: () => {
       setPendingMessage(null);
@@ -70,7 +70,7 @@ function ChatPage() {
 
           {/* Inputbox */}
           <form
-            className="inputBox w-full flex flex-col rounded-2xl p-3 bg-[#222] shadow-lg"
+            className="inputBox w-full flex flex-col rounded-2xl p-3 bg-[#1c1c1c] shadow-lg"
             onSubmit={handleSubmit}
             style={{ zIndex: 1 }}
           >
