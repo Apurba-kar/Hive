@@ -61,11 +61,7 @@ export const googleAuth = async (req, res) => {
         name: `${newUser.username}'s Teamspace`,
         members: [],
         owner: newUser._id,
-<<<<<<< HEAD
-        googleRefreshToken: refresh_token,
-=======
         google: { refreshToken: refresh_token },
->>>>>>> c560ec997f3314129ce06a456d2f2c378e9a20d4
       });
       console.log(defaultTeamspace);
     }
