@@ -6,7 +6,7 @@ import { addNotion, callbackNotion } from "../controllers/notionController.js";
 const router = express.Router();
 
 // router.use(protectRoute);
-//Google connection route ,Not using ....
+// Google connection route ,Not using ....
 // router.get("/google/:teamspaceId", (req, res) => {
 //   const { teamspaceId } = req.params;
 
