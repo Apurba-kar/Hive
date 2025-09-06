@@ -22,6 +22,7 @@ A unified AI-powered knowledge platform that allows teams to search and access i
 - **Project Managers:** Track important updates across Slack, Google Docs, and GitHub without switching apps.
 - **Teams with Multiple Tools:** Reduce wasted time searching across fragmented platforms.
 - **Knowledge Retention:** Ensure critical information is easily accessible even if team members change.
+- Test
 
 ---
 
