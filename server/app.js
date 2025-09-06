@@ -1,6 +1,6 @@
 import express from "express";
 import authRoutes from "./routes/authRoutes.js";
-import addRoutes from "./routes/addRoutes.js";
+// import addRoutes from "./routes/addRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
