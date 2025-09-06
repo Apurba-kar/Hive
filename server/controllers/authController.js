@@ -53,7 +53,6 @@ export const googleAuth = async (req, res) => {
     };
 
     const existingUser = await User.findOne({ email });
-    // console.log(existingUser);
 
     if (existingUser) {
       console.log("user exists");
@@ -81,8 +80,6 @@ export const googleAuth = async (req, res) => {
         secure: process.env.NODE_ENV === "production",
       });
     } else {
-      console.log("user does not exist");
-      console.log("creating new user");
       const newUser = await User.create(user);
       const defaultTeamspace = await Teamspace.create({
         name: `${newUser.username}'s Teamspace`,
@@ -97,13 +94,12 @@ export const googleAuth = async (req, res) => {
         messages: [],
       });
 
-      console.log(defaultTeamspace);
-      console.log(newChat);
-
       const pineconeIndexName = defaultTeamspace._id;
+
       await createIndex(pineconeIndexName);
-      // we have access token... take all the docs and store it in pinecone
+
       const docsArray = await getAllDocsWithContent(access_token);
+
       const chunks = splitDocsIntoChunks(docsArray);
 
       const embeddedChunks = [];

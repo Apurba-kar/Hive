@@ -12,7 +12,7 @@ const teamSpaceSchema = new mongoose.Schema(
       refreshToken: { type: String, default: "" },
     },
     notion: {
-      accessToken: { type: String, default: "" },
+      refreshToken: { type: String, default: "" },
       workspaceId: { type: String, default: "" },
       botId: { type: String, default: "" },
     },

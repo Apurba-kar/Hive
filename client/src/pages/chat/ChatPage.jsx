@@ -110,7 +110,7 @@ function ChatPage() {
               {/* Send button */}
               <button
                 type="submit"
-                className={`bg-white hover:bg-gray-200 cursor-pointer rounded-full w-9 h-9 flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed`}
+                className={`bg-[#ff8412] hover:bg-[#ff8412]/90 cursor-pointer rounded-full w-9 h-9 flex items-center justify-center transition disabled:opacity-50 disabled:cursor-not-allowed`}
                 disabled={!value.trim().length || isLoading}
               >
                 {isLoading ? (

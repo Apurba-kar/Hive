@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchMessages } from "../../api/query";
 import { MessageCircle, Loader2 } from "lucide-react";
-
+import ReactMarkdown from "react-markdown";
 function ChatArea({
   isLoading: isPosting,
   pendingMessage,
@@ -49,10 +49,14 @@ function ChatArea({
             className={`px-4 py-2 rounded-2xl shadow-md ${
               message.role === "user"
                 ? "bg-[#4a4a4a] text-white max-w-[65%]"
-                : "bg-[#2c2c2c] text-gray-200 max-w-[75%]"
+                : "bg-[#2c2c2c] text-white max-w-[75%]"
             }`}
           >
-            {message.text}
+            {message.role === "user" ? (
+              message.text
+            ) : (
+              <ReactMarkdown>{message.text}</ReactMarkdown>
+            )}
           </div>
         </div>
       ))}

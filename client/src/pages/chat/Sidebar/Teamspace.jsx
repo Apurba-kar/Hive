@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Command, Ellipsis, FileText, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { fetchTeamspaces } from "../../../api/teamspace";
+import { useParams } from "react-router-dom";
 
 function Teamspace({ isCollapsed }) {
   //call backend
@@ -9,6 +10,7 @@ function Teamspace({ isCollapsed }) {
     queryKey: ["teamspaces"],
     queryFn: fetchTeamspaces,
   });
+
   // console.log(data);
 
   console.log(isLoading);
@@ -16,7 +18,7 @@ function Teamspace({ isCollapsed }) {
   // const {myTeamspaces}= data
   if (isLoading) {
     return (
-      <div className="flex-1 py-4 px-[10px] ">
+      <div className="flex-1 py-2 px-[10px] ">
         <div className="w-full h-full  rounded-lg">
           <div className="bg-[#4f4f4f] h-9 rounded-md animate-pulse"></div>
           <div className="bg-[#4f4f4f] h-15 mt-2 rounded-md animate-pulse"></div>
@@ -114,12 +116,19 @@ const { collaborations } = {
   ],
 };
 function TeamspaceItem({ item, isCollapsed, index }) {
+  const { teamspaceId } = useParams();
+
+  item.active = item._id === teamspaceId;
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  console.log(item.google.refreshToken);
+
   useEffect(() => {
     if (!isCollapsed) {
       setIsMenuOpen(false);
     }
   }, [isCollapsed]);
+
   return (
     <li key={index}>
       <div
@@ -149,7 +158,7 @@ function TeamspaceItem({ item, isCollapsed, index }) {
               isCollapsed ? "w-0 opacity-0" : "w-auto opacity-80"
             }`}
           >
-            {item.name}
+            {item.name.length > 17 ? item.name.slice(0, 16) + "..." : item.name}
           </span>
 
           {/* Ellipsis menu toggle */}
@@ -193,8 +202,20 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             <div className="flex-shrink-0 flex items-center justify-center w-5 h-5 scale-140 opacity-0">
               <img src="/chatIcon.svg" className="w-full" />
             </div>
-            <img src="/notion.svg" className="w-5 h-5 scale-130" />
-            <FileText size={20} className="scale-120" />
+
+            <img
+              src="/file.svg"
+              alt=""
+              className={`w-4 scale-110 ${
+                item.google.refreshToken ? "opacity-100" : "opacity-50"
+              }`}
+            />
+            <img
+              src="/notion.svg"
+              className={`w-5 h-5 scale-130  ${
+                item.notion?.refreshToken ? "opacity-100" : "opacity-50"
+              }`}
+            />
           </div>
         )}
       </div>
