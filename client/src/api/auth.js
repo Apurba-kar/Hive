@@ -84,3 +84,14 @@ export async function logout() {
     throw new Error("something went wrong xxx");
   }
 }
+
+export async function fetchUser() {
+  try {
+    const { data } = await axios.get(`api/auth/me`);
+    const { status, user } = data;
+    // console.log(status, message);
+    return user;
+  } catch {
+    throw new Error("something went wrong xxx");
+  }
+}

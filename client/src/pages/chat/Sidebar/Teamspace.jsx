@@ -49,10 +49,10 @@ function Teamspace({ isCollapsed }) {
         >
           <div className="flex-shrink-0 flex items-center justify-center w-5 h-5">
             {/* <Command size={20} /> */}
-            <img src="/spaceIcon.svg" alt="" className="text-white h-7 w-7" />
+            <img src="/spaceIcon.svg" alt="" className="text-white h-5 w-5" />
           </div>
           <span
-            className={`font-medium transition-all duration-300 overflow-hidden whitespace-nowrap ${
+            className={`font-medium text-sm transition-all duration-300 overflow-hidden whitespace-nowrap ${
               isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
             }`}
           >
@@ -252,13 +252,13 @@ function Dropdown({ item, setIsMenuOpen }) {
             disabled={isPending}
             className="bg-[#444] text-white pl-1 h-8 border-none rounded w-95/100 outline-none"
           />
-          <button className="relative" disabled={isPending}>
+          <button className="relative pr-1" disabled={isPending}>
             {isPending ? (
               <div className="absolute top-0 left-0 w-full h-full bg-[#444] rounded flex items-center justify-center">
                 <div className="w-6 h-6 border-b-2 border-white rounded-full animate-spin"></div>
               </div>
             ) : (
-              <SendHorizontal className="w-6" />
+              <SendHorizontal className="w-5 cursor-pointer" />
             )}
           </button>
         </form>
