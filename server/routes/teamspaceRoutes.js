@@ -14,7 +14,7 @@ router.get("/", async (req, res) => {
     // Find teamspaces where user is owner
     const myTeamspaces = await Teamspace.find({ owner: user._id })
       .populate("members", "username")
-      .select("name members owner google");
+      .select("name members owner google notion");
 
     // Find teamspaces where user is a member (but not owner)
     const collaborations = await Teamspace.find({

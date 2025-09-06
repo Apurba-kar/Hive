@@ -7,6 +7,7 @@ import ChatPage from "./pages/chat/ChatPage";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import ChatLoader from "./pages/ChatLoader";
+import NotionUri from "./pages/NotionUri";
 
 const queryClient = new QueryClient({
   deafultOptions: {
@@ -21,13 +22,13 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
-          {/* <Route path="/auth" element={<AuthPage />} /> */}
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/chat/:teamspaceId" element={<ChatPage />} />
           <Route path="/chat" element={<ChatLoader />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/notion/callback" element={<NotionUri />} />
           <Route path="*" element={<div>NOT FOUND: 404</div>} />
         </Routes>
       </BrowserRouter>

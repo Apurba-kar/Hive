@@ -12,7 +12,7 @@ router.get("/", async (req, res) => {
   const user = req.user;
   const chat = await Chat.findOne({ ownerId: user._id });
 
-  console.log(chat);
+  // console.log(chat);
 
   res.status(200).json({
     status: "success",
@@ -31,52 +31,60 @@ router.post("/message", async (req, res) => {
   //   });
   // }
 
-  const { query, tools = ["docs"], teamspaceId } = req.body;
+  const { query, tool = "all", teamspaceId } = req.body;
 
   console.log("query", query);
   // const query = "what is ai significance in 2025 in education?";
   console.log("teamspaceId", teamspaceId);
 
-  // if (!query) {
-  //   return res.status(400).json({
-  //     message: "Query is required",
-  //   });
-  // }
+  if (!query) {
+    return res.status(400).json({
+      message: "Query is required",
+    });
+  }
 
-  if (tools[0] == "all") {
-    // get response from all tools
-  } else if (tools[0] == "docs") {
-    // get res from google docs
-    // connect n8n
-    console.log("tools is docs");
-
-    // const res = await axios.post(
-    //   "https://wizardscin.app.n8n.cloud/webhook-test/hive/chat",
-    //   {
-    //     query,
-    //     index: teamspaceId,
-    //     namespace: "docs",
-    //   }
-    // );
-
-    const contextArr = await queryPinecone(query, teamspaceId);
-    // console.log(res);
-    const answer = await getUserAnswerFromGemini(query, contextArr);
-    console.log("answer, ", answer);
-
-    //save the answer in db
+  let contextArr = [];
+  if (tool == "all") {
+    contextArr = await queryPinecone(query, teamspaceId, "/");
+  } else if (tool == "docs") {
+    contextArr = await queryPinecone(query, teamspaceId, "docs");
+  } else if (tool == "notion") {
+    contextArr = await queryPinecone(query, teamspaceId, "notion");
+  }
+  // console.log(res);
+  if (!contextArr.length) {
     await Chat.findOneAndUpdate(
       { ownerId: user._id },
       {
         $push: {
           messages: [
             { role: "user", text: query },
-            { role: "ai", text: answer },
+            { role: "ai", text: "No context found" },
           ],
         },
       }
     );
+    return res.status(200).json({
+      message: "No context found",
+    });
   }
+
+  const answer = await getUserAnswerFromGemini(query, contextArr, tool);
+  console.log("answer, ", answer);
+
+  //save the answer in db
+  await Chat.findOneAndUpdate(
+    { ownerId: user._id },
+    {
+      $push: {
+        messages: [
+          { role: "user", text: query },
+          { role: "ai", text: answer },
+        ],
+      },
+    }
+  );
+
   res.status(200).json({
     /*******  271b94b4-2407-4e23-a153-c3ed138588fe  *******/
     status: "success",

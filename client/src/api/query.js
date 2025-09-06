@@ -20,11 +20,13 @@ export const fetchMessages = async (text) => {
   }
 };
 
-export const postMessage = async (text, teamspaceId) => {
+export const postMessage = async (text, teamspaceId, tool) => {
   try {
+    console.log(tool);
+
     const { data } = await axios.post(
       `/api/chat/message`,
-      { query: text, teamspaceId },
+      { query: text, teamspaceId, tool },
       { withCredentials: true }
     );
     // const { message } = data;

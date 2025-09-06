@@ -34,7 +34,8 @@ const BATCH_SIZE = 100;
 
 export const upsertChunksIntoPineconeIndex = async (
   pineconeIndexName,
-  embeddedChunks
+  embeddedChunks,
+  namespace = "docs"
 ) => {
   try {
     if (!Array.isArray(embeddedChunks) || embeddedChunks.length === 0) {
@@ -70,7 +71,12 @@ export const upsertChunksIntoPineconeIndex = async (
       }));
 
       try {
-        const result = await index.namespace("docs").upsert(records);
+        let result = null;
+        if (namespace === "docs") {
+          result = await index.namespace("docs").upsert(records);
+        } else if (namespace === "notion") {
+          result = await index.namespace("notion").upsert(records);
+        }
 
         results.push(result);
 
@@ -116,11 +122,22 @@ export const queryPinecone = async (
     const index = pinceoneInstance.Index(pineconeIndexName);
 
     // Step 3: Perform similarity search
-    const queryResponse = await index.namespace(pineconeNamespace).query({
-      vector: queryEmbedding,
-      topK,
-      includeMetadata: true,
-    });
+
+    let queryResponse = null;
+
+    if (pineconeNamespace === "/") {
+      queryResponse = await index.query({
+        vector: queryEmbedding,
+        topK,
+        includeMetadata: true,
+      });
+    } else {
+      queryResponse = await index.namespace(pineconeNamespace).query({
+        vector: queryEmbedding,
+        topK,
+        includeMetadata: true,
+      });
+    }
 
     // Step 4: Extract matches
     const matches = queryResponse.matches.map((match) => ({

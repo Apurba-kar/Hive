@@ -25,7 +25,7 @@ export const splitDocsIntoChunks = function (
     while (start < words.length) {
       const chunk = words.slice(start, start + chunkSize).join(" ");
       chunks.push({
-        id: doc.id,
+        id: doc.id || Math.floor(Math.random() * 100000),
         text: chunk,
       });
       start += chunkSize - overlap; // move forward with overlap

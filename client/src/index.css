@@ -65,3 +65,28 @@ textarea::-webkit-scrollbar {
     opacity: 1;
   }
 }
+
+@keyframes fadeInForIconActive {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.fadeInForIconActive {
+  opacity: 1;
+  animation: fadeInForIconActive 300ms ease-in-out 0s;
+}
+@keyframes fadeInForIconInActive {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+.fadeInForIconInActive {
+  opacity: 0.5;
+  animation: fadeInForIconInActive 300ms ease-in-out 0s;
+}
