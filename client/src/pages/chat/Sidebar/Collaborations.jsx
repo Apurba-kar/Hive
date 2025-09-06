@@ -50,11 +50,11 @@ function Collaborations({ isCollapsed }) {
             <img
               src="/collaborationIcon.svg"
               alt=""
-              className="text-white h-12 w-12"
+              className="text-white h-5 w-5"
             />
           </div>
           <span
-            className={`font-medium transition-all duration-300 text- overflow-hidden whitespace-nowrap ${
+            className={`font-medium text-sm transition-all duration-300 text- overflow-hidden whitespace-nowrap ${
               isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
             }`}
           >
