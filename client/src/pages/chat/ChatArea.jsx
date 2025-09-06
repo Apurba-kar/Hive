@@ -22,6 +22,8 @@ const data = [
 ];
 
 function ChatArea() {
+  return <div className="flex-1  overflow-y-auto chatArea"></div>;
+
   return (
     <div className="flex-1  overflow-y-auto chatArea">
       {[...data, ...data].map((message, index) => (

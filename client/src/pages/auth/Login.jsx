@@ -90,7 +90,10 @@ function Login() {
           <div
             className={`h-full w-full z-10 absolute top-0 left-0 bg-black/10`}
           ></div>
-          <div className="flex-1 z-10"></div>
+          <div className="flex-1 z-10">
+            {" "}
+            <img src="/extraction.gif" alt="" />{" "}
+          </div>
           <div className="pb-6  text-center text-5xl text-white/60 z-10">
             <span className="text-orange-500/80">One search</span> across every{" "}
             <br />

@@ -3,7 +3,6 @@ import authRoutes from "./routes/authRoutes.js";
 import addRoutes from "./routes/addRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-
 const app = express();
 
 app.use(express.json());

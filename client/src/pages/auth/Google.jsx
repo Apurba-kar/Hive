@@ -1,8 +1,8 @@
 import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-console.log(GOOGLE_CLIENT_ID);
 
 function Google() {
   return (
@@ -14,10 +14,12 @@ function Google() {
 export default Google;
 
 function GoogleButton() {
+  const navigate = useNavigate();
   async function handleResponse(response) {
     if (response && response.code) {
       try {
         await googleAuthHandler(response.code);
+        navigate("/chat");
       } catch (err) {
         console.log(err);
       }
@@ -46,7 +48,7 @@ function GoogleButton() {
 }
 
 async function googleAuthHandler(code) {
-  alert(code);
+  alert("user logged in");
   await axios.post(
     `${VITE_BACKEND_URL}/api/auth/google`,
     {

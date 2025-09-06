@@ -1,13 +1,16 @@
 import { CircleSmall, Command, Ellipsis, FileText, Plus } from "lucide-react";
-
-const menuItems = [
-  { icon: CircleSmall, label: "My workSpace 01", active: true },
-  { icon: FileText, label: "My workSpace 01" },
-  // { icon: MessageSquare, label: "Messages" },
-  // { icon: Github, label: "GitHub" },
-  // { icon: Settings, label: "Settings" },
-];
 function Collaborations({ isCollapsed }) {
+  // if (true) {
+  //   return (
+  //     <div className="flex-1 py-2 px-[10px] ">
+  //       <div className="w-full h-full  rounded-lg">
+  //         <div className="bg-[#4f4f4f] h-9 rounded animate-pulse"></div>
+  //         <div className="bg-[#4f4f4f] h-9 mt-2 rounded animate-pulse"></div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
+
   return (
     <nav className="flex-1 py-4 px-[10px]">
       <div className=" text-lg text-white mb-2">
@@ -34,7 +37,7 @@ function Collaborations({ isCollapsed }) {
       </div>
 
       <ul className="space-y-2">
-        {menuItems.map((item, index) => {
+        {collaborations.map((item, index) => {
           return (
             <li key={index}>
               <a
@@ -58,7 +61,7 @@ function Collaborations({ isCollapsed }) {
                     isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
                   }`}
                 >
-                  {item.label}
+                  {item.name}
                 </span>
               </a>
             </li>
@@ -70,3 +73,54 @@ function Collaborations({ isCollapsed }) {
 }
 
 export default Collaborations;
+
+const { collaborations } = {
+  myTeamspaces: [
+    {
+      _id: "1",
+      name: "My workspace 01",
+      active: true,
+      members: [
+        {
+          _id: "1",
+          username: "John Doe",
+        },
+        {
+          _id: "2",
+          username: "Jane Doe",
+        },
+      ],
+    },
+    {
+      _id: "2",
+      name: "My workspace 02",
+      active: false,
+      members: [
+        {
+          _id: "1",
+          username: "John Doe",
+        },
+        {
+          _id: "3",
+          username: "Bob Smith",
+        },
+      ],
+    },
+  ],
+  collaborations: [
+    {
+      _id: "1",
+      name: "Collaboration 01",
+      members: [
+        {
+          _id: "1",
+          username: "John Doe",
+        },
+        {
+          _id: "4",
+          username: "Alice Johnson",
+        },
+      ],
+    },
+  ],
+};

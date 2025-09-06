@@ -4,11 +4,15 @@ import { ArrowUp } from "lucide-react";
 import ChatArea from "./ChatArea";
 import { useMutation } from "@tanstack/react-query";
 import { sendQuery } from "../../api/query";
+import { useParams } from "react-router-dom";
 const text = ["All", "Notion", "Docs", "Slack"];
 
 function ChatPage() {
   const [value, setValue] = useState("");
   const textareaRef = useRef(null);
+  const { teamspaceId } = useParams();
+
+  console.log(teamspaceId);
 
   const { mutate, data, isLoading } = useMutation({
     mutationFn: sendQuery,

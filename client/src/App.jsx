@@ -23,7 +23,7 @@ function App() {
           {/* <Route path="/auth" element={<AuthPage />} /> */}
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/chat/:teamspaceId" element={<ChatPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="*" element={<div>NOT FOUND: 404</div>} />
