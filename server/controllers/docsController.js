@@ -19,8 +19,8 @@ export const fetchAndSaveDocs = async (req, res) => {
   // });
   // const { code, state } = req.query;
   // const teamspaceId = state;
-  const refresh_token =
-    "1//0gcjELDrrW3oGCgYIARAAGBASNwF-L9IrQJVqzhmy7U2FunBmTnPQuaq5mEQhn9sKmjDI4xfrKy8QvV-bNtsGyhDK9wEbprkgxaE";
+  // const refresh_token =
+  //   "1//0gcjELDrrW3oGCgYIARAAGBASNwF-L9IrQJVqzhmy7U2FunBmTnPQuaq5mEQhn9sKmjDI4xfrKy8QvV-bNtsGyhDK9wEbprkgxaE";
 
   // const myTeamspace = await Teamspace.findById(teamspaceId);
 
