@@ -11,20 +11,20 @@ export async function handleSignup(values) {
       throw new Error("Passwords do not match");
     }
     await new Promise((resolve) => setTimeout(resolve, 10000));
-    // const { data } = await axios.post(
-    //   "/api/auth/register",
-    //   {
-    //     username,
-    //     email,
-    //     password,
-    //     passwordConfirm,
-    //   },
-    //   {
-    //     withCredentials: true,
-    //   }
-    // );
+    const { data } = await axios.post(
+      "/api/auth/register",
+      {
+        username,
+        email,
+        password,
+        passwordConfirm,
+      },
+      {
+        withCredentials: true,
+      }
+    );
 
-    // console.log(data);
+    console.log(data);
 
     return true;
   } catch (err) {

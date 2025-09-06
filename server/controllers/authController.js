@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 import { oauth2Client } from "../utils/oauth2Client.js";
+import Teamspace from "../models/Teamspace.js";
 
 dotenv.config();
 
@@ -119,6 +120,7 @@ export const register = async (req, res) => {
     if (existingUser) {
       return res.status(400).json({ message: "User already exists" });
     }
+    console.log("registering new user...");
 
     const newUser = await User.create({
       email,
@@ -127,12 +129,24 @@ export const register = async (req, res) => {
       username,
       picture,
     });
+    console.log("registering new user...");
+    console.log("creating new Teamspace for new user...");
 
     // create a default teamspace for the user
+    const defaultTeamspace = {
+      name: `${username}'s Teamspace`,
+      members: [newUser._id],
+      owner: newUser._id,
+    };
+
+    await Teamspace.create(defaultTeamspace);
+
+    console.log("Teamspace created...");
 
     const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRES_IN,
     });
+
     // console.log(token);
     res.cookie("jwt", token, {
       expires: new Date(
