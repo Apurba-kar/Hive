@@ -8,14 +8,17 @@
 // //   apiKey: process.env.PINECONE_API_KEY,
 // // });
 
+import pinceoneInstance from "../config/pineconeConfig.js";
+import getEmbeddingFromGemini from "./googleEmbedding.js";
+
 // // const indexName = process.env.PINECONE_INDEX || "pdf-tutor";
 // // const index = pinecone.index(indexName);
 
 // import pineconeIndex from "../config/pineconeConfig";
 // const index = pineconeIndex;
 
-// // Maximum vectors per upsert request (Pinecone limit)
-// const BATCH_SIZE = 100;
+// Maximum vectors per upsert request (Pinecone limit)
+const BATCH_SIZE = 100;
 
 // const validateChunk = (chunk) => {
 //   if (!chunk.id || typeof chunk.id !== "string") {
@@ -29,61 +32,115 @@
 //   }
 // };
 
-// const upsertChunksToPinecone = async (embeddedChunks) => {
-//   try {
-//     if (!Array.isArray(embeddedChunks) || embeddedChunks.length === 0) {
-//       throw new Error(
-//         "Invalid input: embeddedChunks must be a non-empty array"
-//       );
-//     }
+export const upsertChunksIntoPineconeIndex = async (
+  pineconeIndexName,
+  embeddedChunks
+) => {
+  try {
+    if (!Array.isArray(embeddedChunks) || embeddedChunks.length === 0) {
+      throw new Error(
+        "Invalid input: embeddedChunks must be a non-empty array"
+      );
+    }
 
-//     // Validate all chunks before processing
-//     embeddedChunks.forEach(validateChunk);
+    // Optional: validate all chunks
+    embeddedChunks.forEach((chunk) => {
+      if (!chunk.id || !Array.isArray(chunk.values) || !chunk.metadata) {
+        throw new Error(`Invalid chunk structure: ${JSON.stringify(chunk)}`);
+      }
+    });
 
-//     // Process in batches
-//     const results = [];
+    // Get index reference
+    const index = pinceoneInstance.Index(pineconeIndexName);
 
-//     for (let i = 0; i < embeddedChunks.length; i += BATCH_SIZE) {
-//       const batch = embeddedChunks.slice(i, i + BATCH_SIZE);
-//       // Transform chunks directly without the vectors wrapper
-//       const records = batch.map((chunk) => ({
-//         id: chunk.id,
-//         values: chunk.values,
-//         metadata: {
-//           vectorId: chunk.metadata.vectorId,
-//           text: chunk.metadata.text,
-//           pageCount: chunk.metadata.pageCount,
-//           // ... other metadata
-//         },
-//       }));
+    const results = [];
 
-//       try {
-//         const result = await index.upsert(records);
-//         results.push(result);
-//         console.log(
-//           `✅ Upserted batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(
-//             embeddedChunks.length / BATCH_SIZE
-//           )} (${batch.length} chunks)`
-//         );
-//       } catch (error) {
-//         console.error(
-//           `❌ Error upserting batch ${Math.floor(i / BATCH_SIZE) + 1}:`,
-//           error
-//         );
-//         throw error;
-//       }
-//     }
+    for (let i = 0; i < embeddedChunks.length; i += BATCH_SIZE) {
+      const batch = embeddedChunks.slice(i, i + BATCH_SIZE);
 
-//     console.log(
-//       `✅ Successfully upserted all ${embeddedChunks.length} chunks to Pinecone`
-//     );
-//     return results;
-//   } catch (error) {
-//     console.error("❌ Error in upsertChunksToPinecone:", error);
-//     throw new Error(`Failed to upsert chunks to Pinecone: ${error.message}`);
-//   }
-// };
+      // Transform chunks for Pinecone
+      const records = batch.map((chunk) => ({
+        id: chunk.id,
+        values: chunk.values,
+        metadata: {
+          originalFileId: chunk.metadata.originalFileId,
+          chunkIndex: chunk.metadata.chunkIndex,
+          text: chunk.metadata.text,
+        },
+      }));
 
+      try {
+        const result = await index.namespace("docs").upsert(records);
+
+        results.push(result);
+
+        console.log(
+          `✅ Upserted batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(
+            embeddedChunks.length / BATCH_SIZE
+          )} (${batch.length} chunks) into namespace "docs"`
+        );
+      } catch (error) {
+        console.error(
+          `❌ Error upserting batch ${Math.floor(i / BATCH_SIZE) + 1}:`,
+          error
+        );
+        throw error;
+      }
+    }
+
+    console.log(
+      `✅ Successfully upserted all ${embeddedChunks.length} chunks to Pinecone namespace "docs"`
+    );
+    return results;
+  } catch (error) {
+    console.error("❌ Error in upsertChunksIntoPineconeIndex:", error);
+    throw new Error(`Failed to upsert chunks to Pinecone: ${error.message}`);
+  }
+};
+
+export const queryPinecone = async (
+  userQuestion,
+  pineconeIndexName,
+  pineconeNamespace = "docs",
+  topK = 5
+) => {
+  try {
+    if (!userQuestion || typeof userQuestion !== "string") {
+      throw new Error("Invalid input: userQuestion must be a non-empty string");
+    }
+
+    // Step 1: Generate embedding for the user query
+    const queryEmbedding = await getEmbeddingFromGemini(userQuestion);
+
+    // Step 2: Get index reference
+    const index = pinceoneInstance.Index(pineconeIndexName);
+
+    // Step 3: Perform similarity search
+    const queryResponse = await index.namespace(pineconeNamespace).query({
+      vector: queryEmbedding,
+      topK,
+      includeMetadata: true,
+    });
+
+    // Step 4: Extract matches
+    const matches = queryResponse.matches.map((match) => ({
+      id: match.id,
+      score: match.score,
+      text: match.metadata?.text || "",
+      chunkIndex: match.metadata?.chunkIndex,
+      originalFileId: match.metadata?.originalFileId,
+    }));
+
+    console.log(
+      `🔍 Query returned ${matches.length} results from namespace "${pineconeNamespace}"`
+    );
+
+    return matches;
+  } catch (error) {
+    console.error("❌ Error in queryPinecone:", error);
+    throw new Error(`Failed to query Pinecone: ${error.message}`);
+  }
+};
 // // const MIN_SIMILARITY_SCORE = 0.55; // Only return matches that are at least 70% similar
 
 // // const queryPinecone = async (vectorId, userQuestion, topK = 5) => {
@@ -144,5 +201,3 @@
 // //     throw new Error("Failed to delete from Pinecone");
 // //   }
 // // };
-
-// export { upsertChunksToPinecone };

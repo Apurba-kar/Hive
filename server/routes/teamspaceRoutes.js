@@ -10,7 +10,6 @@ router.use(protectRoute);
 router.get("/", async (req, res) => {
   try {
     const user = req.user;
-
     // Find teamspaces where user is owner
     const myTeamspaces = await Teamspace.find({ owner: user._id })
       .populate("members", "username")

@@ -91,30 +91,29 @@ async function run() {
 
 run();
 
-
 const { code } = req.query;
-  // console.log("code", code);
+// console.log("code", code);
 
-  // async function exchangeCodeForToken(code) {
-  const response = await fetch("https://api.notion.com/v1/oauth/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization:
-        "Basic " +
-        Buffer.from(${NOTION_CLIENT_ID}:${NOTION_CLIENT_SECRET}).toString(
-          "base64"
-        ),
-    },
-    body: JSON.stringify({
-      grant_type: "authorization_code",
-      code: code,
-      redirect_uri:
-        "https://burns-llc-pas-lightbox.trycloudflare.com/auth/notion/callback",
-    }),
-  });
+// async function exchangeCodeForToken(code) {
+const response = await fetch("https://api.notion.com/v1/oauth/token", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    Authorization:
+      "Basic " +
+      Buffer.from(`${NOTION_CLIENT_ID}:${NOTION_CLIENT_SECRET}`).toString(
+        "base64"
+      ),
+  },
+  body: JSON.stringify({
+    grant_type: "authorization_code",
+    code: code,
+    redirect_uri:
+      "https://burns-llc-pas-lightbox.trycloudflare.com/auth/notion/callback",
+  }),
+});
 
-  await response.json();
-  console.log(data);
+await response.json();
+console.log(data);
 
-  res.send("notion callback");
+res.send("notion callback");

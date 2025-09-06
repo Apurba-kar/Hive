@@ -17,13 +17,13 @@ import Footer from "./Footer";
 import Teamspace from "./Teamspace";
 import Collaborations from "./Collaborations";
 
-const menuItems = [
-  { icon: CircleSmall, label: "My workSpace 01", active: true },
-  { icon: FileText, label: "My workSpace 01" },
-  // { icon: MessageSquare, label: "Messages" },
-  // { icon: Github, label: "GitHub" },
-  // { icon: Settings, label: "Settings" },
-];
+// const menuItems = [
+//   { icon: CircleSmall, label: "My workSpace 01", active: true },
+//   { icon: FileText, label: "My workSpace 01" },
+//   // { icon: MessageSquare, label: "Messages" },
+//   // { icon: Github, label: "GitHub" },
+//   // { icon: Settings, label: "Settings" },
+// ];
 function SideBar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);

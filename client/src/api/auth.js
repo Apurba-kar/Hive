@@ -43,7 +43,7 @@ export async function handleLogin(values) {
     if (!email || !password) {
       throw new Error("All fields are requirsssed");
     }
-    await new Promise((resolve) => setTimeout(resolve, 10000));
+    // await new Promise((resolve) => setTimeout(resolve, 10000));
 
     const { data } = await axios.post(
       "/api/auth/login",

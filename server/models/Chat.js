@@ -14,8 +14,13 @@ const chatSchema = new mongoose.Schema(
     },
     messages: [
       {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Message",
+        role: {
+          type: String,
+          enum: ["user", "ai"],
+        },
+        text: {
+          type: String,
+        },
       },
     ],
   },

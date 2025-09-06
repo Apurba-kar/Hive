@@ -5,10 +5,15 @@ import { fetchTeamspaces } from "../../../api/teamspace";
 
 function Teamspace({ isCollapsed }) {
   //call backend
-  const { data, isLoading } = useQuery({
+  const { data: myTeamspaces, isLoading } = useQuery({
     queryKey: ["teamspaces"],
     queryFn: fetchTeamspaces,
   });
+  // console.log(data);
+
+  console.log(isLoading);
+
+  // const {myTeamspaces}= data
   if (isLoading) {
     return (
       <div className="flex-1 py-4 px-[10px] ">
@@ -46,7 +51,7 @@ function Teamspace({ isCollapsed }) {
         </div>
       </div>
       <ul className="space-y-2">
-        {myTeamspaces.map((item, index) => {
+        {myTeamspaces?.map((item, index) => {
           return (
             <TeamspaceItem item={item} key={index} isCollapsed={isCollapsed} />
           );
@@ -58,7 +63,7 @@ function Teamspace({ isCollapsed }) {
 
 export default Teamspace;
 
-const { myTeamspaces, collaborations } = {
+const { collaborations } = {
   myTeamspaces: [
     {
       _id: "1",

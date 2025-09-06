@@ -6,6 +6,7 @@ import Terms from "./pages/docs/Terms";
 import ChatPage from "./pages/chat/ChatPage";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
+import ChatLoader from "./pages/ChatLoader";
 
 const queryClient = new QueryClient({
   deafultOptions: {
@@ -24,6 +25,7 @@ function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/chat/:teamspaceId" element={<ChatPage />} />
+          <Route path="/chat" element={<ChatLoader />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="*" element={<div>NOT FOUND: 404</div>} />

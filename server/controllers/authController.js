@@ -4,8 +4,13 @@ import User from "../models/User.js";
 import Teamspace from "../models/Teamspace.js";
 import jwt from "jsonwebtoken";
 import { oauth2Client } from "../utils/oauth2Client.js";
+import Chat from "../models/Chat.js";
+import { getAllDocsWithContent } from "../services/googleDocs.js";
 // import Teamspace from "../models/Teamspace.js";
-
+import { splitDocsIntoChunks } from "../utils/textSplitter.js";
+import { createIndex } from "../config/pineconeConfig.js";
+import getEmbeddingFromGemini from "../utils/googleEmbedding.js";
+import { upsertChunksIntoPineconeIndex } from "../utils/pineconeUtils.js";
 dotenv.config();
 
 export const googleAuth = async (req, res) => {
@@ -48,7 +53,7 @@ export const googleAuth = async (req, res) => {
     };
 
     const existingUser = await User.findOne({ email });
-    console.log(existingUser);
+    // console.log(existingUser);
 
     if (existingUser) {
       console.log("user exists");
@@ -60,8 +65,24 @@ export const googleAuth = async (req, res) => {
           $set: { googleRefreshToken: refresh_token },
         }
       );
+      const token = jwt.sign(
+        { userId: existingUser._id },
+        process.env.JWT_SECRET,
+        {
+          expiresIn: process.env.JWT_EXPIRES_IN,
+        }
+      );
+      res.cookie("jwt", token, {
+        expires: new Date(
+          Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
+        ),
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production",
+      });
     } else {
       console.log("user does not exist");
+      console.log("creating new user");
       const newUser = await User.create(user);
       const defaultTeamspace = await Teamspace.create({
         name: `${newUser.username}'s Teamspace`,
@@ -69,10 +90,51 @@ export const googleAuth = async (req, res) => {
         owner: newUser._id,
         google: { refreshToken: refresh_token },
       });
-      console.log(defaultTeamspace);
-    }
 
-    console.log("access_token", access_token);
+      const newChat = await Chat.create({
+        ownerId: newUser._id,
+        teamspaceId: defaultTeamspace._id,
+        messages: [],
+      });
+
+      console.log(defaultTeamspace);
+      console.log(newChat);
+
+      const pineconeIndexName = defaultTeamspace._id;
+      await createIndex(pineconeIndexName);
+      // we have access token... take all the docs and store it in pinecone
+      const docsArray = await getAllDocsWithContent(access_token);
+      const chunks = splitDocsIntoChunks(docsArray);
+
+      const embeddedChunks = [];
+
+      for (let i = 0; i < chunks.length; i++) {
+        const embedding = await getEmbeddingFromGemini(chunks[i].text);
+        embeddedChunks.push({
+          id: `${pineconeIndexName}-chunk-${i}`,
+          values: embedding,
+          metadata: {
+            originalFileId: chunks[i].id,
+            chunkIndex: i,
+            text: chunks[i].text,
+          },
+        });
+      }
+
+      await upsertChunksIntoPineconeIndex(pineconeIndexName, embeddedChunks);
+
+      const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
+        expiresIn: process.env.JWT_EXPIRES_IN,
+      });
+      res.cookie("jwt", token, {
+        expires: new Date(
+          Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
+        ),
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production",
+      });
+    }
 
     res.json({
       access_token,
