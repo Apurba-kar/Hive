@@ -1,7 +1,7 @@
 import express from "express";
 import { protectRoute } from "../middlewares/authMiddlewares.js";
 import { fetchAndSaveDocs } from "../controllers/docsController.js";
-import { addNotion, callbackNotion } from "../controllers/notionController.js";
+import { callbackNotion } from "../controllers/notionController.js";
 
 const router = express.Router();
 
@@ -25,7 +25,6 @@ router.get("/google/callback", fetchAndSaveDocs);
 // router.post("/docs", fetchAndSaveDocs);
 
 // Notion connection route
-router.get("/notion/:teamspaceId", addNotion);
-router.post("/notion/callback", callbackNotion);
+router.get("/notion/callback", callbackNotion);
 
 export default router;
