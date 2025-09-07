@@ -2,7 +2,7 @@ import express from "express";
 import { protectRoute } from "../middlewares/authMiddlewares.js";
 import Teamspace from "../models/Teamspace.js";
 import User from "../models/User.js";
-import Chat from "../models/Chat.js";
+import chat from "../models/Chat.js";
 
 const router = express.Router();
 
