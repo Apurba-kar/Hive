@@ -13,15 +13,17 @@ const tabs = ["all", "notion", "docs"];
 
 function ChatPage({ isModalOpen, setIsModalOpen }) {
   const [value, setValue] = useState("");
+  const [hasStartedChat, setHasStartedChat] = useState(false);
+
   const [activeTab, setActiveTab] = useState("all");
   const [pendingMessage, setPendingMessage] = useState(null);
   const textareaRef = useRef(null);
   const { teamspaceId } = useParams();
   const queryClient = useQueryClient();
-
+  const messageRefs = useRef([]);
   const { data: messages = [], isLoading: isFetching } = useQuery({
     queryKey: ["messages"],
-    queryFn: fetchMessages,
+    queryFn: () => fetchMessages(teamspaceId),
   });
   const { isLoading: isUserLoading, data: userData } = useQuery({
     queryKey: ["user"],
@@ -58,6 +60,10 @@ function ChatPage({ isModalOpen, setIsModalOpen }) {
       setPendingMessage(userMessage);
       mutate(userMessage);
       setValue("");
+
+      if (!hasStartedChat) {
+        setHasStartedChat(true);
+      }
     }
   };
 
@@ -70,7 +76,7 @@ function ChatPage({ isModalOpen, setIsModalOpen }) {
           style={{ zIndex: 1 }}
         >
           {/* Chat area */}
-          {!messages.length && !isFetching ? (
+          {!messages.length && !isFetching && !hasStartedChat ? (
             <Up username={username} />
           ) : (
             <ChatArea
@@ -79,13 +85,58 @@ function ChatPage({ isModalOpen, setIsModalOpen }) {
               pendingMessage={pendingMessage}
               isFetching={isFetching}
               messages={messages}
+              messageRefs={messageRefs}
             />
           )}
+          {/* Prompt Scrollbar with Hover Preview */}
+          <div className="absolute right-4 xl:right-18 top-20 hidden md:flex flex-col gap-3 group">
+            {/* Bars */}
+            {messages.map((msg, idx) =>
+              msg.role === "user" ? (
+                <div
+                  key={idx}
+                  onClick={() =>
+                    messageRefs.current[idx]?.scrollIntoView({
+                      behavior: "smooth",
+                    })
+                  }
+                  className="w-10 h-1 bg-[#fff]/50 hover:bg-white cursor-pointer rounded transition"
+                />
+              ) : null
+            )}
+
+            {/* Hover Preview Panel */}
+            <div className="absolute right-full mr-2 top-0 hidden group-hover:flex flex-col gap-2 bg-[#2c2c2c] p-3 rounded-lg shadow-lg max-h-80 overflow-y-auto">
+              {messages
+                .filter((msg) => msg.role === "user")
+                .map((msg, idx) => (
+                  <div
+                    key={idx}
+                    onClick={() =>
+                      messageRefs.current[idx]?.scrollIntoView({
+                        behavior: "smooth",
+                      })
+                    }
+                    className="text-sm text-gray-200/80 hover:text-white cursor-pointer truncate max-w-[160px]"
+                  >
+                    {msg.text.slice(0, 30)}
+                    {/* first 10 chars */}
+                  </div>
+                ))}
+            </div>
+          </div>
 
           {/* Inputbox */}
-          {
+
+          <div
+            className={`transition-all duration-700 ${
+              hasStartedChat || messages.length > 0
+                ? "opacity-100 translate-y-0"
+                : "opacity-100 translate-y-0 "
+            }`}
+          >
             <form
-              className="inputBox w-full flex flex-col rounded-2xl p-3 bg-[#1c1c1c] "
+              className="inputBox w-full flex flex-col rounded-2xl p-3 bg-[#1c1c1c]"
               onSubmit={handleSubmit}
               style={{
                 zIndex: 1,
@@ -139,9 +190,9 @@ function ChatPage({ isModalOpen, setIsModalOpen }) {
                 </button>
               </div>
             </form>
-          }
+          </div>
 
-          {!messages.length && !isFetching && <Down />}
+          {!messages.length && !isFetching && !hasStartedChat && <Down />}
         </div>
       </div>
     </div>

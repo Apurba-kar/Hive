@@ -27,3 +27,14 @@ export const addMemberToTeamspace = async (teamspaceId, email) => {
     throw new Error("Failed to add member to teamspace");
   }
 };
+export const createTeamspace = async (teamspaceName) => {
+  try {
+    const { data } = await axios.post(`/api/teamspace/`, {
+      name: teamspaceName,
+    });
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Failed to add member to teamspace");
+  }
+};

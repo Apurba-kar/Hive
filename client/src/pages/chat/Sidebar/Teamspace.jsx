@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Command,
   Ellipsis,
@@ -8,7 +8,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { addMemberToTeamspace, fetchTeamspaces } from "../../../api/teamspace";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import AddGoogle from "./AddGoogle";
 
 function Teamspace({ isCollapsed, isModalOpen, setIsModalOpen }) {
   //call backend
@@ -80,11 +81,11 @@ export default Teamspace;
 
 function TeamspaceItem({ item, isCollapsed, index }) {
   const { teamspaceId } = useParams();
-
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   item.active = item._id === teamspaceId;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  console.log(item.google.refreshToken);
 
   useEffect(() => {
     if (!isCollapsed) {
@@ -93,7 +94,16 @@ function TeamspaceItem({ item, isCollapsed, index }) {
   }, [isCollapsed]);
 
   return (
-    <li key={index}>
+    <li
+      key={index}
+      onClick={() => {
+        // navigate(`/chat/${item._id}`);
+        if (item.active) return;
+        window.location.href = `/chat/${item._id}`;
+        queryClient.invalidateQueries(["messages"]);
+      }}
+      className="cursor-pointer"
+    >
       <div
         className={`${
           item.active
@@ -146,16 +156,16 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             <div className="flex-shrink-0 flex items-center justify-center w-5 h-5 scale-140 opacity-0">
               <img src="/chatIcon.svg" className="w-full" />
             </div>
+            {item?.google?.refreshToken ? (
+              <img
+                src="/file.svg"
+                alt=""
+                className={`w-4 scale-110 fadeInForIconActive `}
+              />
+            ) : (
+              <AddGoogle teamspaceId={item._id} />
+            )}
 
-            <img
-              src="/file.svg"
-              alt=""
-              className={`w-4 scale-110  ${
-                item.google.refreshToken
-                  ? "fadeInForIconActive"
-                  : "fadeInForIconInActive"
-              }`}
-            />
             {!item?.notion?.refreshToken ? (
               <a
                 href={`https://api.notion.com/v1/oauth/authorize?owner=user&client_id=25ed872b-594c-8048-9783-00374e9e6b4f&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fnotion%2Fcallback&state=${teamspaceId}`}

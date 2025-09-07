@@ -48,7 +48,7 @@ function GoogleButton() {
 }
 
 async function googleAuthHandler(code) {
-  alert("user logged in");
+  // alert("user logged in");
   await axios.post(
     `${VITE_BACKEND_URL}/api/auth/google`,
     {
