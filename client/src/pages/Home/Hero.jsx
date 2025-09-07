@@ -19,8 +19,11 @@ function Hero() {
         className={`${""} absolute top-1/2 left-1/2 w-full flex justify-center -translate-x-1/2 -translate-y-1/2 bg-black/10 text-white/80 text-[102px] text-center`}
       >
         <div
-          className="bg-gradient-to-r from-transparent via-black/80 to-transparent"
-          style={{ lineHeight: "0.8", boxShadow: "0 0 32px 16px #000" }}
+          className="bg-gradient-to-r from-transparent via-black/60 to-transparent"
+          style={{
+            lineHeight: "0.8",
+            boxShadow: "0 0 32px 16px rgba(0,0,0,0.6)",
+          }}
         >
           <span className="text-orange-500/80">One search</span> across every{" "}
           <br />

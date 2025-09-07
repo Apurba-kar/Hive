@@ -1,13 +1,9 @@
 import axios from "./axios";
 
 // const BACKEDND_URL = import.meta.env.VITE_BACKEND_URL;
-export const fetchMessages = async (text) => {
+export const fetchMessages = async (teamspaceId) => {
   try {
-    const { data } = await axios.get(
-      `/api/chat`,
-      { query: text },
-      { withCredentials: true }
-    );
+    const { data } = await axios.get(`/api/chat?teamspaceId=${teamspaceId}`);
     console.log(data);
 
     const { chat } = data;

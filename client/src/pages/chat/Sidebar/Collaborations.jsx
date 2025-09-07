@@ -7,8 +7,12 @@ import {
   Plus,
 } from "lucide-react";
 import { fetchTeamspaces } from "../../../api/teamspace";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate, useParams } from "react-router-dom";
 function Collaborations({ isCollapsed }) {
+  const { teamspaceId } = useParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { data, isLoading } = useQuery({
     queryKey: ["teamspaces"],
     queryFn: fetchTeamspaces,
@@ -28,6 +32,7 @@ function Collaborations({ isCollapsed }) {
   console.log(data);
 
   const collaborations = data?.collaborations;
+  console.log(collaborations);
 
   return (
     <nav
@@ -65,13 +70,18 @@ function Collaborations({ isCollapsed }) {
       {collaborations.length ? (
         <ul className="space-y-2">
           {collaborations.map((item, index) => {
+            item.active = item._id === teamspaceId;
             return (
               <li key={index}>
-                <a
-                  href="#"
+                <div
+                  onClick={() => {
+                    if (item.active) return;
+                    window.location.href = `/chat/${item._id}`;
+                    queryClient.invalidateQueries(["messages"]);
+                  }}
                   className={`
                       flex items-center rounded-lg
-                      transition-all duration-200
+                      transition-all duration-200 cursor-pointer
                       ${
                         item.active
                           ? "bg-[#603b19] text-white"
@@ -90,7 +100,7 @@ function Collaborations({ isCollapsed }) {
                   >
                     {item.name}
                   </span>
-                </a>
+                </div>
               </li>
             );
           })}

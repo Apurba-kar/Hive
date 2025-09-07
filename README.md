@@ -1,4 +1,4 @@
-# Hive: AI-Native Searchable Memory for Teams
+# Hive: AI-Native Searchable Memory for Team
 
 A unified AI-powered knowledge platform that allows teams to search and access information across multiple tools like Slack, Google Docs, Notion, GitHub, and Drive. This project makes it easier to find relevant information quickly, reducing time wasted searching through fragmented sources.
 

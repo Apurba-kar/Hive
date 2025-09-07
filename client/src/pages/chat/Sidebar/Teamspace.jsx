@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Command,
   Ellipsis,
@@ -8,9 +8,10 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { addMemberToTeamspace, fetchTeamspaces } from "../../../api/teamspace";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import AddGoogle from "./AddGoogle";
 
-function Teamspace({ isCollapsed }) {
+function Teamspace({ isCollapsed, isModalOpen, setIsModalOpen }) {
   //call backend
   const { data, isLoading } = useQuery({
     queryKey: ["teamspaces"],
@@ -43,7 +44,7 @@ function Teamspace({ isCollapsed }) {
           className={`
                       flex items-center rounded-lg
                       transition-all duration-200 
-                      text-white
+                      text-white relative
                       ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
                     `}
         >
@@ -57,6 +58,11 @@ function Teamspace({ isCollapsed }) {
           >
             My Teamspaces
           </span>
+          <AddTeamspace
+            isModalOpen={isModalOpen}
+            setIsModalOpen={setIsModalOpen}
+            isCollapsed={isCollapsed}
+          />
         </div>
       </div>
       <ul className="space-y-2">
@@ -74,11 +80,11 @@ export default Teamspace;
 
 function TeamspaceItem({ item, isCollapsed, index }) {
   const { teamspaceId } = useParams();
-
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   item.active = item._id === teamspaceId;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  console.log(item.google.refreshToken);
 
   useEffect(() => {
     if (!isCollapsed) {
@@ -87,7 +93,16 @@ function TeamspaceItem({ item, isCollapsed, index }) {
   }, [isCollapsed]);
 
   return (
-    <li key={index}>
+    <li
+      key={index}
+      onClick={() => {
+        // navigate(`/chat/${item._id}`);
+        if (item.active) return;
+        window.location.href = `/chat/${item._id}`;
+        queryClient.invalidateQueries(["messages"]);
+      }}
+      className="cursor-pointer"
+    >
       <div
         className={`${item.active
             ? "bg-[#603b19] text-white"
@@ -138,7 +153,17 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             <div className="flex-shrink-0 flex items-center justify-center w-5 h-5 scale-140 opacity-0">
               <img src="/chatIcon.svg" className="w-full" />
             </div>
+            {item?.google?.refreshToken ? (
+              <img
+                src="/file.svg"
+                alt=""
+                className={`w-4 scale-110 fadeInForIconActive `}
+              />
+            ) : (
+              <AddGoogle teamspaceId={item._id} />
+            )}
 
+<<<<<<< HEAD
             <img
               src="/file.svg"
               alt=""
@@ -147,6 +172,8 @@ function TeamspaceItem({ item, isCollapsed, index }) {
                   : "fadeInForIconInActive"
                 }`}
             />
+=======
+>>>>>>> 7aef08640d8a2fff8a7ad6a1ae4df0b71e1b76b6
             {!item?.notion?.refreshToken ? (
               <a
                 href={`https://api.notion.com/v1/oauth/authorize?owner=user&client_id=25ed872b-594c-8048-9783-00374e9e6b4f&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fnotion%2Fcallback&state=${teamspaceId}`}
@@ -259,5 +286,23 @@ function Dropdown({ item, setIsMenuOpen }) {
         </form>
       )}
     </div>
+  );
+}
+
+function AddTeamspace({ isModalOpen, setIsModalOpen, isCollapsed }) {
+  // const [isModalOpen, setIsModalOpen] = useState(false);
+  if (isCollapsed) {
+    return null;
+  }
+
+  return (
+    <>
+      <span
+        className="absolute right-2 cursor-pointer text-white/60 hover:text-white fadeIn"
+        onClick={() => setIsModalOpen(true)}
+      >
+        <Plus size={20} />
+      </span>
+    </>
   );
 }

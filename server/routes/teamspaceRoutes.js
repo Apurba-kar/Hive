@@ -2,6 +2,10 @@ import express from "express";
 import { protectRoute } from "../middlewares/authMiddlewares.js";
 import Teamspace from "../models/Teamspace.js";
 import User from "../models/User.js";
+<<<<<<< HEAD
+=======
+import chat from "../models/Chat.js";
+>>>>>>> 7aef08640d8a2fff8a7ad6a1ae4df0b71e1b76b6
 import Chat from "../models/Chat.js";
 
 const router = express.Router();
@@ -76,7 +80,7 @@ router.post("/:teamspaceId/add-member", async (req, res) => {
   );
   const newchat = await Chat.create({
     teamspaceId: teamspace._id,
-    ownerId: req.user._id,
+    ownerId: user._id,
     messages: [],
   });
   res.status(200).json({

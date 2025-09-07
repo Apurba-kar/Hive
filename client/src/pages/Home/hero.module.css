@@ -13,35 +13,56 @@
   background: radial-gradient(
     ellipse at center,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.4) 60%,
-    rgba(0, 0, 0, 1) 90%
+    rgba(0, 0, 0, 0) 60%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 1) 80%
   );
 }
 .orangeDiv {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 400px;
-  height: 400px;
+  /* top: 110%;
+  left: 110%; */
+  /* top: -10%;
+  left: -10%; */
+
+  width: 100%;
+  height: 150%;
+  transform: rotate(130deg);
+  transform-origin: center;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    #ff9737 0%,
-    #ff851200 70%,
+    #ab4501 0%,
+    #ff851200 50%,
     #ff851200 90%,
     #ff851200 100%
   );
-  animation: pop 1.5s ease-in-out infinite alternate;
+  /* background-color: #ff9737; */
+  animation: move 3s ease-in-out infinite;
 }
 
-@keyframes pop {
-  from {
-    transform: scale(1);
-    opacity: 0.6;
+@keyframes move {
+  0% {
+    /* transform: rotate(135deg) translate(0, 0);
+     */
+    top: -50%;
+    left: 0%;
+    opacity: 0.5;
   }
-  to {
-    transform: scale(1.8);
-    opacity: 0.6;
+
+  50% {
+    /* transform: rotate(135deg) translate(100%, 0);
+     */
+    /* top: 40%; */
+    /* left: 40%; */
+    opacity: 1;
+  }
+
+  100% {
+    /* transform: rotate(135deg) translate(100%, 100%);
+     */
+    top: 120%;
+    left: 80%;
+    opacity: 0.5;
   }
 }

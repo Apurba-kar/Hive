@@ -1,36 +1,7 @@
-// import { Pinecone } from "@pinecone-database/pinecone";
-// import dotenv from "dotenv";
-// // import generateEmbedding from "../controllers/embeddingController.js";
-
-// dotenv.config();
-
-// // const pinecone = new Pinecone({
-// //   apiKey: process.env.PINECONE_API_KEY,
-// // });
-
 import pinceoneInstance from "../config/pineconeConfig.js";
 import getEmbeddingFromGemini from "./googleEmbedding.js";
 
-// // const indexName = process.env.PINECONE_INDEX || "pdf-tutor";
-// // const index = pinecone.index(indexName);
-
-// import pineconeIndex from "../config/pineconeConfig";
-// const index = pineconeIndex;
-
-// Maximum vectors per upsert request (Pinecone limit)
 const BATCH_SIZE = 100;
-
-// const validateChunk = (chunk) => {
-//   if (!chunk.id || typeof chunk.id !== "string") {
-//     throw new Error("Invalid chunk: missing or invalid id");
-//   }
-//   if (!Array.isArray(chunk.values)) {
-//     throw new Error("Invalid chunk: values must be an array");
-//   }
-//   if (!chunk.metadata || typeof chunk.metadata !== "object") {
-//     throw new Error("Invalid chunk: missing or invalid metadata");
-//   }
-// };
 
 export const upsertChunksIntoPineconeIndex = async (
   pineconeIndexName,
@@ -126,11 +97,7 @@ export const queryPinecone = async (
     let queryResponse = null;
 
     if (pineconeNamespace === "/") {
-      queryResponse = await index.query({
-        vector: queryEmbedding,
-        topK,
-        includeMetadata: true,
-      });
+      queryResponse = await queryAcrossNamespaces(index, queryEmbedding, 5);
     } else {
       queryResponse = await index.namespace(pineconeNamespace).query({
         vector: queryEmbedding,
@@ -158,6 +125,30 @@ export const queryPinecone = async (
     throw new Error(`Failed to query Pinecone: ${error.message}`);
   }
 };
+
+async function queryAcrossNamespaces(index, queryEmbedding, topK) {
+  const namespaces = ["docs", "notes"];
+  let allMatches = [];
+
+  for (const ns of namespaces) {
+    const res = await index.namespace(ns).query({
+      vector: queryEmbedding,
+      topK,
+      includeMetadata: true,
+    });
+
+    if (res.matches) {
+      allMatches = allMatches.concat(res.matches);
+    }
+  }
+
+  // Sort combined results by score
+  allMatches.sort((a, b) => b.score - a.score);
+
+  // Return an object that looks like a normal Pinecone response
+  return { matches: allMatches.slice(0, topK) };
+}
+
 // // const MIN_SIMILARITY_SCORE = 0.55; // Only return matches that are at least 70% similar
 
 // // const queryPinecone = async (vectorId, userQuestion, topK = 5) => {

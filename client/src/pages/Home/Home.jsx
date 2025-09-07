@@ -10,7 +10,7 @@ const HomePage = () => (
         <Hero />
       </div>
     </div>
-    <div className="h-32 bg-green-900">s</div>
+    {/* <div className="h-32 bg-green-900">s</div> */}
   </>
 );
 

@@ -17,7 +17,7 @@ import Footer from "./Footer";
 import Teamspace from "./Teamspace";
 import Collaborations from "./Collaborations";
 
-function SideBar() {
+function SideBar({ isModalOpen, setIsModalOpen }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -101,7 +101,11 @@ function SideBar() {
         </div>
 
         {/* Navigation */}
-        <Teamspace isCollapsed={isCollapsed} />
+        <Teamspace
+          isCollapsed={isCollapsed}
+          isMobileOpen={isMobileOpen}
+          setIsModalOpen={setIsModalOpen}
+        />
 
         <Collaborations isCollapsed={isCollapsed} />
 

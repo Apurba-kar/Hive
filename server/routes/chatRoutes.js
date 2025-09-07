@@ -10,9 +10,13 @@ router.use(protectRoute);
 
 router.get("/", async (req, res) => {
   const user = req.user;
-  const chat = await Chat.findOne({ ownerId: user._id });
 
-  // console.log(chat);
+  const chat = await Chat.findOne({
+    ownerId: user._id,
+    teamspaceId: req.query?.teamspaceId,
+  });
+
+  console.log(chat);
 
   res.status(200).json({
     status: "success",
@@ -54,7 +58,7 @@ router.post("/message", async (req, res) => {
   // console.log(res);
   if (!contextArr.length) {
     await Chat.findOneAndUpdate(
-      { ownerId: user._id },
+      { ownerId: user._id, teamspaceId },
       {
         $push: {
           messages: [
@@ -74,7 +78,7 @@ router.post("/message", async (req, res) => {
 
   //save the answer in db
   await Chat.findOneAndUpdate(
-    { ownerId: user._id },
+    { ownerId: user._id, teamspaceId },
     {
       $push: {
         messages: [
