@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { addMemberToTeamspace, fetchTeamspaces } from "../../../api/teamspace";
 import { useParams } from "react-router-dom";
 
-function Teamspace({ isCollapsed }) {
+function Teamspace({ isCollapsed, isModalOpen, setIsModalOpen }) {
   //call backend
   const { data, isLoading } = useQuery({
     queryKey: ["teamspaces"],
@@ -43,7 +43,7 @@ function Teamspace({ isCollapsed }) {
           className={`
                       flex items-center rounded-lg
                       transition-all duration-200 
-                      text-white
+                      text-white relative
                       ${isCollapsed ? " py-2 px-3" : "gap-3 px-3 py-2"}
                     `}
         >
@@ -58,6 +58,11 @@ function Teamspace({ isCollapsed }) {
           >
             My Teamspaces
           </span>
+          <AddTeamspace
+            isModalOpen={isModalOpen}
+            setIsModalOpen={setIsModalOpen}
+            isCollapsed={isCollapsed}
+          />
         </div>
       </div>
       <ul className="space-y-2">
@@ -264,5 +269,23 @@ function Dropdown({ item, setIsMenuOpen }) {
         </form>
       )}
     </div>
+  );
+}
+
+function AddTeamspace({ isModalOpen, setIsModalOpen, isCollapsed }) {
+  // const [isModalOpen, setIsModalOpen] = useState(false);
+  if (isCollapsed) {
+    return null;
+  }
+
+  return (
+    <>
+      <span
+        className="absolute right-2 cursor-pointer text-white/60 hover:text-white fadeIn"
+        onClick={() => setIsModalOpen(true)}
+      >
+        <Plus size={20} />
+      </span>
+    </>
   );
 }

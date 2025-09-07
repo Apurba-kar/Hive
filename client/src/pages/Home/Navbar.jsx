@@ -15,21 +15,21 @@ function Navbar() {
           HivE
         </h1>
       </div>
-      <div className="group_2  flex gap-4 py-1">
-        <Link
-          to={"/signup"}
-          className="bg-[#1c1c1c] text-white hover:bg-[#1c1c1c]/80 flex items-center px-5 text-xl rounded-lg"
-          style={{
-            boxShadow: "0 0 0 0.5px #ff9737",
-          }}
-        >
-          Sign up
-        </Link>
+      <div className="group_2  flex gap-4 ">
         <Link
           to={"/login"}
-          className="flex items-center px-5 text-xl rounded-lg bg-[#ff9737] hover:bg-[#ff9737]/80"
+          className="flex items-center px-6 text-2xl text-white rounded-lg bg-[#ff8412]/80 hover:bg-[#ff9737]/80"
         >
           Log in
+        </Link>
+        <Link
+          to={"/signup"}
+          className="bg-[#fff]/80 text-black hover:bg-[#fff] duration-150 flex items-center px-5 text-2xl rounded-lg"
+          // style={{
+          //   boxShadow: "0 0 0 0.5px #ff9737",
+          // }}
+        >
+          Sign up
         </Link>
       </div>
     </nav>

@@ -9,6 +9,7 @@ function ChatArea({
   pendingMessage,
   isFetching: isLoading,
   messages,
+  isUserLoading,
 }) {
   const endRef = useRef(null);
 
@@ -18,7 +19,7 @@ function ChatArea({
     }
   }, [messages, pendingMessage]);
 
-  if (isLoading) {
+  if (isUserLoading) {
     return (
       <div className="flex-1 overflow-y-auto chatArea text-white flex justify-center items-center">
         {/* <div className="w-10 h-10 border-b-2 border-white rounded-full animate-spin"></div> */}
