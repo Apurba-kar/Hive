@@ -52,9 +52,8 @@ function Teamspace({ isCollapsed }) {
             <img src="/spaceIcon.svg" alt="" className="text-white h-5 w-5" />
           </div>
           <span
-            className={`font-medium text-sm transition-all duration-300 overflow-hidden whitespace-nowrap ${
-              isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
-            }`}
+            className={`font-medium text-sm transition-all duration-300 overflow-hidden whitespace-nowrap ${isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+              }`}
           >
             My Teamspaces
           </span>
@@ -90,11 +89,10 @@ function TeamspaceItem({ item, isCollapsed, index }) {
   return (
     <li key={index}>
       <div
-        className={`${
-          item.active
+        className={`${item.active
             ? "bg-[#603b19] text-white"
             : "text-gray-300 hover:bg-[#444] hover:text-white"
-        } rounded-lg flex flex-col overflow-visible relative`}
+          } rounded-lg flex flex-col overflow-visible relative`}
       >
         {/* Top row */}
         <div
@@ -112,9 +110,8 @@ function TeamspaceItem({ item, isCollapsed, index }) {
 
           {/* Team name */}
           <span
-            className={`text-lg transition-all duration-300 overflow-hidden whitespace-nowrap ${
-              isCollapsed ? "w-0 opacity-0" : "w-auto opacity-80"
-            }`}
+            className={`text-lg transition-all duration-300 overflow-hidden whitespace-nowrap ${isCollapsed ? "w-0 opacity-0" : "w-auto opacity-80"
+              }`}
           >
             {item.name.length > 17 ? item.name.slice(0, 16) + "..." : item.name}
           </span>
@@ -145,11 +142,10 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             <img
               src="/file.svg"
               alt=""
-              className={`w-4 scale-110  ${
-                item.google.refreshToken
+              className={`w-4 scale-110  ${item.google.refreshToken
                   ? "fadeInForIconActive"
                   : "fadeInForIconInActive"
-              }`}
+                }`}
             />
             {!item?.notion?.refreshToken ? (
               <a
@@ -163,11 +159,10 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             ) : (
               <img
                 src="/notion.svg"
-                className={`w-5 h-5 scale-130 fadeInForIcon duration-200 ${
-                  item?.notion?.refreshToken
+                className={`w-5 h-5 scale-130 fadeInForIcon duration-200 ${item?.notion?.refreshToken
                     ? "fadeInForIconActive"
                     : "fadeInForIconInActive"
-                }`}
+                  }`}
               />
             )}
           </div>

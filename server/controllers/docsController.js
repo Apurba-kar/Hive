@@ -2,72 +2,80 @@ import axios from "axios";
 import Teamspace from "../models/Teamspace.js";
 import { getAllDocsWithContent } from "../services/googleDocs.js";
 import { oauth2Client } from "../utils/oauth2Client.js";
+import { splitDocsIntoChunks } from "../utils/textSplitter.js";
+import { createIndex } from "../config/pineconeConfig.js";
+import getEmbeddingFromGemini from "../utils/googleEmbedding.js";
+import { upsertChunksIntoPineconeIndex } from "../utils/pineconeUtils.js";
 
-const getAccessToken = async (refreshToken) => {
-  const res = await axios.post("https://oauth2.googleapis.com/token", {
-    client_id: oauth2Client.client_id,
-    client_secret: oauth2Client.client_secret,
-    refresh_token: refreshToken,
-    grant_type: "refresh_token",
-  });
-  return res.data.access_token;
-};
+// const getAccessToken = async (refreshToken) => {
+//   const res = await axios.post("https://oauth2.googleapis.com/token", {
+//     client_id: oauth2Client.client_id,
+//     client_secret: oauth2Client.client_secret,
+//     refresh_token: refreshToken,
+//     grant_type: "refresh_token",
+//   });
+//   return res.data.access_token;
+// };
 
 export const fetchAndSaveDocs = async (req, res) => {
-  return res.status(200).json({
-    status: "success",
-  });
-  // const { code, state } = req.query;
-  // const teamspaceId = state;
-  // const refresh_token =
-  //   "1//0gcjELDrrW3oGCgYIARAAGBASNwF-L9IrQJVqzhmy7U2FunBmTnPQuaq5mEQhn9sKmjDI4xfrKy8QvV-bNtsGyhDK9wEbprkgxaE";
-
-  // const myTeamspace = await Teamspace.findById(teamspaceId);
-
-  // refToken = myTeamspace.googleRefreshToken;
-  // if (!refresh_token) {
-  //   return res.status(400).json({ error: "Missing refresh token" });
-  // }
-
   try {
-    // const tokenResponse = await axios.post(
-    //   "https://oauth2.googleapis.com/token",
-    //   {
-    //     code,
-    //     client_id: oauth2Client.client_id,
-    //     client_secret: oauth2Client.client_secret,
-    //     redirect_uri: oauth2Client.redirect_uri,
-    //     grant_type: "authorization_code",
-    //   }
-    // );
-    // const { refresh_token } = tokenResponse.data;
-    // if (!refresh_token) {
-    //   return res.status(400).send(" No refresh token returned by Google");
-    // }
-    // // Save refresh token in DB
-    // await Teamspace.findByIdAndUpdate(teamspaceId, {
-    //   $set: {
-    //     "google.refreshToken": refresh_token,
-    //   },
-    // });
+    const { code, state } = req.query;
+    const teamspaceId = state;
+    const tokenResponse = await axios.post(
+      "https://oauth2.googleapis.com/token",
+      {
+        code,
+        client_id: oauth2Client.client_id,
+        client_secret: oauth2Client.client_secret,
+        redirect_uri: oauth2Client.redirect_uri,
+        grant_type: "authorization_code",
+      }
+    );
+    const { access_token, refresh_token } = tokenResponse.data;
+    const teamspace = await Teamspace.findById(teamspaceId);
+    if (!teamspace) {
+      return res.status(404).json({
+        status: "fail",
+        message: "Teamspace not found",
+      });
+    }
 
-    // Use refresh token → access token
-    const accessToken = await getAccessToken(refresh_token);
+    teamspace.google.refreshToken = refresh_token;
+    await teamspace.save();
 
-    // Fetch Google Docs and their content
-    const results = await getAllDocsWithContent(accessToken);
-    //save these docs in pinecone
-    console.log(results);
+    const pineconeIndexName = teamspace._id;
+    await createIndex(pineconeIndexName);
+    const docsArray = await getAllDocsWithContent(access_token);
 
-    const text = results[0].text;
+    const chunks = splitDocsIntoChunks(docsArray);
 
-    const chunks = splitIntoChunks(text);
+    const embeddedChunks = [];
 
-    // const embeddedChunks = await
-    // send response
-    res.send("Google Docs fetched and saved successfully!");
-  } catch (err) {
-    console.error("Google OAuth Error:", err.message);
-    res.status(500).json({ error: "Failed to refresh token" });
+    for (let i = 0; i < chunks.length; i++) {
+      const embedding = await getEmbeddingFromGemini(chunks[i].text);
+      embeddedChunks.push({
+        id: `${pineconeIndexName}-chunk-${i}`,
+        values: embedding,
+        metadata: {
+          originalFileId: chunks[i].id,
+          chunkIndex: i,
+          text: chunks[i].text,
+        },
+      });
+    }
+
+    await upsertChunksIntoPineconeIndex(pineconeIndexName, embeddedChunks);
+
+    return res.status(200).json({
+      status: "success",
+      message: "Documents fetched and saved successfully",
+    });
+  } catch (error) {
+    console.error("Error in fetchAndSaveDocs:", error);
+    return res.status(500).json({
+      status: "error",
+      message: "Failed to fetch and save documents",
+      error: error.message,
+    });
   }
 };

@@ -210,7 +210,12 @@ export const register = async (req, res) => {
       members: [],
       owner: newUser._id,
     };
-    await Teamspace.create(defaultTeamspace);
+    const newTeamspace = await Teamspace.create(defaultTeamspace);
+    const newChat = await Chat.create({
+      ownerId: newUser._id,
+      teamspaceId: defaultTeamspace._id,
+      messages: [],
+    });
 
     const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
       expiresIn: process.env.JWT_EXPIRES_IN,
@@ -228,6 +233,8 @@ export const register = async (req, res) => {
     res.status(201).json({
       status: "success",
       user: newUser,
+      teamspace: newTeamspace,
+      chat: newChat,
     });
   } catch (err) {
     return res.status(400).json({ message: err.message });

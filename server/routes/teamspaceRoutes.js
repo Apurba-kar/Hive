@@ -2,7 +2,7 @@ import express from "express";
 import { protectRoute } from "../middlewares/authMiddlewares.js";
 import Teamspace from "../models/Teamspace.js";
 import User from "../models/User.js";
-import chat from "../models/Chat.js";
+import Chat from "../models/Chat.js";
 
 const router = express.Router();
 
@@ -87,28 +87,3 @@ router.post("/:teamspaceId/add-member", async (req, res) => {
 });
 
 export default router;
-
-//   myTeamspaces: [
-//       {
-//         _id: "",
-//         name: "",
-//         members: [
-//           {
-//             _id: "",
-//             username: "",
-//           },
-//         ],
-//       },
-//     ],
-//     collaborations: [
-//       {
-//         _id: "",
-//         name: "",
-//         members: [
-//           {
-//             _id: "",
-//             username: "",
-//           },
-//         ],
-//       },
-//     ],

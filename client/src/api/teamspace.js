@@ -5,7 +5,7 @@ export const fetchTeamspaces = async () => {
     const { data } = await axios.get(`/api/teamspace`);
     // const { teamspaces } = data;
 
-    console.log(data);
+    // console.log(data);
     return data;
   } catch (error) {
     console.error(error);
