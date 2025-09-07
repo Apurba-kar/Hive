@@ -37,10 +37,6 @@ router.post("/message", async (req, res) => {
 
   const { query, tool = "all", teamspaceId } = req.body;
 
-  console.log("query", query);
-  // const query = "what is ai significance in 2025 in education?";
-  console.log("teamspaceId", teamspaceId);
-
   if (!query) {
     return res.status(400).json({
       message: "Query is required",
@@ -55,7 +51,7 @@ router.post("/message", async (req, res) => {
   } else if (tool == "notion") {
     contextArr = await queryPinecone(query, teamspaceId, "notion");
   }
-  // console.log(res);
+
   if (!contextArr.length) {
     await Chat.findOneAndUpdate(
       { ownerId: user._id, teamspaceId },
