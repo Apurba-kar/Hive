@@ -3,6 +3,7 @@ import Google from "./Google";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { handleLogin } from "../../api/auth";
+import toast from "react-hot-toast";
 
 function Login() {
   const { handleSubmit, register } = useForm();
@@ -10,11 +11,27 @@ function Login() {
   const { mutate: loginMutate, isPending } = useMutation({
     mutationFn: handleLogin,
     onSuccess: () => {
-      alert("success");
+      // alert("success");
+      toast("Logged In successfully!", {
+        // icon: "👏",
+        style: {
+          // borderRadius: "10px",
+          background: "#777",
+          color: "#fff",
+        },
+      });
       navigate("/chat", { replace: true });
     },
     onError: (err) => {
-      alert(err.message);
+      toast(err.message, {
+        // icon: "👏",
+        style: {
+          // borderRadius: "10px",
+          background: "#777",
+          color: "orange",
+        },
+      });
+      // alert(err.message);
     },
   });
 

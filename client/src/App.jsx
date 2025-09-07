@@ -1,8 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import Privacy from "./pages/docs/Privacy";
-import Terms from "./pages/docs/Terms";
 import ChatPage from "./pages/chat/ChatPage";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
@@ -10,6 +8,7 @@ import ChatLoader from "./pages/ChatLoader";
 import NotionUri from "./pages/NotionUri";
 import { useState } from "react";
 import CreateTeamspace from "./components/CreateTeamspace";
+import { Toaster } from "react-hot-toast";
 
 const queryClient = new QueryClient({
   deafultOptions: {
@@ -18,9 +17,9 @@ const queryClient = new QueryClient({
     },
   },
 });
+
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  console.log("isModalOpen", isModalOpen);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -36,8 +35,8 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
+          {/* <Route path="/privacy" element={<Privacy />} /> */}
+          {/* <Route path="/terms" element={<Terms />} /> */}
           <Route
             path="/chat/:teamspaceId"
             element={
@@ -54,6 +53,7 @@ function App() {
           <Route path="*" element={<div>NOT FOUND: 404</div>} />
         </Routes>
       </BrowserRouter>
+      <Toaster />
     </QueryClientProvider>
   );
 }

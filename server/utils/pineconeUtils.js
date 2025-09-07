@@ -127,7 +127,7 @@ export const queryPinecone = async (
 };
 
 async function queryAcrossNamespaces(index, queryEmbedding, topK) {
-  const namespaces = ["docs", "notes"];
+  const namespaces = ["docs", "notion"];
   let allMatches = [];
 
   for (const ns of namespaces) {

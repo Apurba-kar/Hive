@@ -43,7 +43,7 @@ function GoogleButton({ teamspaceId }) {
 }
 
 async function googleAuthHandler(code, teamspaceId) {
-  //   alert("user logged in");
+  alert("making request");
   await axios.post(
     `${VITE_BACKEND_URL}/api/add/google/callback`,
     {

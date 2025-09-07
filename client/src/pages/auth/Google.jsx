@@ -1,5 +1,6 @@
 import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
@@ -19,7 +20,15 @@ function GoogleButton() {
     if (response && response.code) {
       try {
         await googleAuthHandler(response.code);
-        navigate("/chat");
+        toast("Logged In successfully!", {
+          style: {
+            background: "#777",
+            color: "#fff",
+          },
+        });
+        setTimeout(() => {
+          navigate("/chat");
+        }, 1000);
       } catch (err) {
         console.log(err);
       }
@@ -58,4 +67,5 @@ async function googleAuthHandler(code) {
       withCredentials: true,
     }
   );
+  // toast
 }

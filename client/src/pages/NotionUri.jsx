@@ -4,6 +4,7 @@ import { fetchTeamspaces } from "../api/teamspace";
 import HexagonPulseLoader from "../components/HexagonalLoader";
 import { useEffect } from "react";
 import axios from "../api/axios";
+import toast from "react-hot-toast";
 
 function NotionUri() {
   const navigate = useNavigate();
@@ -18,8 +19,16 @@ function NotionUri() {
         const res = await axios.get(
           `/api/add/notion/callback?code=${code}&state=${state}`
         );
-        alert("updated");
-        navigate("/chat");
+        toast("Notion connected successfully!", {
+          // icon: "👏",
+          style: {
+            // borderRadius: "10px",
+            background: "#777",
+            color: "#fff",
+          },
+        });
+
+        setTimeout(() => navigate("/chat"), 1000);
         if (res.status !== 200) {
           throw new Error("Failed to upload Notion data");
         }

@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { addMemberToTeamspace, fetchTeamspaces } from "../../../api/teamspace";
 import { useNavigate, useParams } from "react-router-dom";
 import AddGoogle from "./AddGoogle";
+import toast from "react-hot-toast";
 
 function Teamspace({ isCollapsed, isModalOpen, setIsModalOpen }) {
   //call backend
@@ -53,8 +54,9 @@ function Teamspace({ isCollapsed, isModalOpen, setIsModalOpen }) {
             <img src="/spaceIcon.svg" alt="" className="text-white h-5 w-5" />
           </div>
           <span
-            className={`font-medium text-sm transition-all duration-300 overflow-hidden whitespace-nowrap ${isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
-              }`}
+            className={`font-medium text-sm transition-all duration-300 overflow-hidden whitespace-nowrap ${
+              isCollapsed ? "w-0 opacity-0" : "w-auto opacity-100"
+            }`}
           >
             My Teamspaces
           </span>
@@ -104,10 +106,11 @@ function TeamspaceItem({ item, isCollapsed, index }) {
       className="cursor-pointer"
     >
       <div
-        className={`${item.active
+        className={`${
+          item.active
             ? "bg-[#603b19] text-white"
             : "text-gray-300 hover:bg-[#444] hover:text-white"
-          } rounded-lg flex flex-col overflow-visible relative`}
+        } rounded-lg flex flex-col overflow-visible relative`}
       >
         {/* Top row */}
         <div
@@ -125,8 +128,9 @@ function TeamspaceItem({ item, isCollapsed, index }) {
 
           {/* Team name */}
           <span
-            className={`text-lg transition-all duration-300 overflow-hidden whitespace-nowrap ${isCollapsed ? "w-0 opacity-0" : "w-auto opacity-80"
-              }`}
+            className={`text-lg transition-all duration-300 overflow-hidden whitespace-nowrap ${
+              isCollapsed ? "w-0 opacity-0" : "w-auto opacity-80"
+            }`}
           >
             {item.name.length > 17 ? item.name.slice(0, 16) + "..." : item.name}
           </span>
@@ -163,17 +167,15 @@ function TeamspaceItem({ item, isCollapsed, index }) {
               <AddGoogle teamspaceId={item._id} />
             )}
 
-<<<<<<< HEAD
-            <img
+            {/* <img
               src="/file.svg"
               alt=""
-              className={`w-4 scale-110  ${item.google.refreshToken
+              className={`w-4 scale-110  ${
+                item.google.refreshToken
                   ? "fadeInForIconActive"
                   : "fadeInForIconInActive"
-                }`}
-            />
-=======
->>>>>>> 7aef08640d8a2fff8a7ad6a1ae4df0b71e1b76b6
+              }`}
+            /> */}
             {!item?.notion?.refreshToken ? (
               <a
                 href={`https://api.notion.com/v1/oauth/authorize?owner=user&client_id=25ed872b-594c-8048-9783-00374e9e6b4f&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A5173%2Fnotion%2Fcallback&state=${teamspaceId}`}
@@ -186,10 +188,11 @@ function TeamspaceItem({ item, isCollapsed, index }) {
             ) : (
               <img
                 src="/notion.svg"
-                className={`w-5 h-5 scale-130 fadeInForIcon duration-200 ${item?.notion?.refreshToken
+                className={`w-5 h-5 scale-130 fadeInForIcon duration-200 ${
+                  item?.notion?.refreshToken
                     ? "fadeInForIconActive"
                     : "fadeInForIconInActive"
-                  }`}
+                }`}
               />
             )}
           </div>
@@ -206,8 +209,25 @@ function Dropdown({ item, setIsMenuOpen }) {
   const { isPending, data, mutate } = useMutation({
     mutationFn: (email) => addMemberToTeamspace(teamspaceId, email),
     onSuccess: () => {
-      alert("form submitted");
+      toast("Member added !!", {
+        // icon: "👏",
+        style: {
+          // borderRadius: "10px",
+          background: "#777",
+          color: "#fff",
+        },
+      });
       setIsMenuOpen(false);
+    },
+    onError: () => {
+      toast("Invalid Email Id", {
+        // icon: "👏",
+        style: {
+          // borderRadius: "10px",
+          background: "#777",
+          color: "orange",
+        },
+      });
     },
   });
   const handleAddMember = () => {
