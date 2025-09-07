@@ -21,7 +21,7 @@ const router = express.Router();
 //   res.redirect(url);
 // });
 
-router.get("/google/callback", protectRoute, fetchAndSaveDocs);
+router.post("/google/callback", protectRoute, fetchAndSaveDocs);
 // router.post("/docs", fetchAndSaveDocs);
 
 // Notion connection route
