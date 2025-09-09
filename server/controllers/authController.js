@@ -76,8 +76,10 @@ export const googleAuth = async (req, res) => {
           Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
         ),
         httpOnly: true,
-        sameSite: "strict",
-        secure: process.env.NODE_ENV === "production",
+        sameSite: "none",
+        secure: true,
+        domain:
+          process.env.NODE_ENV === "production" ? ".onrender.com" : undefined,
       });
     } else {
       const newUser = await User.create(user);
@@ -127,8 +129,10 @@ export const googleAuth = async (req, res) => {
           Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
         ),
         httpOnly: true,
-        sameSite: "strict",
-        secure: process.env.NODE_ENV === "production",
+        sameSite: "none",
+        secure: true,
+        domain:
+          process.env.NODE_ENV === "production" ? ".onrender.com" : undefined,
       });
     }
 
@@ -227,7 +231,7 @@ export const register = async (req, res) => {
         Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
       ),
       httpOnly: true,
-      sameSite: "strict",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
     });
     res.status(201).json({
@@ -265,7 +269,7 @@ export const login = async (req, res) => {
         Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
       ),
       httpOnly: true,
-      sameSite: "strict",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
     });
 
@@ -285,7 +289,7 @@ export const logout = (req, res) => {
   /* res.cookie("jwt", "loggedout", {
     expires: new Date(Date.now() + 10 * 1000),
     httpOnly: true,
-    sameSite: "strict",
+    sameSite: "none",
     secure: process.env.NODE_ENV === "production",
   });*/
   res.status(200).json({

@@ -11,7 +11,10 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin:
+      process.env.NODE_ENV === "production"
+        ? ["https://hive-ecru.vercel.app", "https://hive-wt4n.onrender.com"]
+        : "http://localhost:3000",
     credentials: true,
   })
 );
@@ -26,7 +29,7 @@ app.use("/api/input", (req, res) => {
   });
 });
 
-app.all("*all", (req, res) => {
+app.all("*", (req, res) => {
   res.status(404).send("Error:404 Page Not found");
 });
 

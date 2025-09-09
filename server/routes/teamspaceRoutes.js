@@ -2,10 +2,6 @@ import express from "express";
 import { protectRoute } from "../middlewares/authMiddlewares.js";
 import Teamspace from "../models/Teamspace.js";
 import User from "../models/User.js";
-<<<<<<< HEAD
-=======
-// import chat from "../models/Chat.js";
->>>>>>> a5584fdbc28f8d9915b3b2c170c753f48e6e820e
 import Chat from "../models/Chat.js";
 
 const router = express.Router();

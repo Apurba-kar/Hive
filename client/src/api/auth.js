@@ -71,7 +71,7 @@ export async function handleLogin(values) {
 export async function logout() {
   try {
     const data = await axios.post(
-      `api/auth/logout`,
+      `/api/auth/logout`,
       {},
       {
         withCredentials: true,
@@ -87,7 +87,7 @@ export async function logout() {
 
 export async function fetchUser() {
   try {
-    const { data } = await axios.get(`api/auth/me`);
+    const { data } = await axios.get(`/api/auth/me`);
     const { status, user } = data;
     // console.log(status, message);
     return user;

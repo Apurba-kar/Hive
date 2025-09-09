@@ -19,16 +19,7 @@ import { upsertChunksIntoPineconeIndex } from "../utils/pineconeUtils.js";
 
 export const fetchAndSaveDocs = async (req, res) => {
   try {
-<<<<<<< HEAD
     const { code, state } = req.body;
-=======
-    console.log("adding to google docs");
-
-    const { code, state } = req.body;
-    // console.log(code, state);
-    // res.json({ code, state });
-    // return;
->>>>>>> a5584fdbc28f8d9915b3b2c170c753f48e6e820e
     const teamspaceId = state;
     const tokenResponse = await axios.post(
       "https://oauth2.googleapis.com/token",
