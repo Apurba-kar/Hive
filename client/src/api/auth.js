@@ -88,7 +88,7 @@ export async function logout() {
 export async function fetchUser() {
   try {
     const { data } = await axios.get(`/api/auth/me`);
-    const { status, user } = data;
+    const { user } = data;
     // console.log(status, message);
     return user;
   } catch {

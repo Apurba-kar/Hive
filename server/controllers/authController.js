@@ -232,8 +232,9 @@ export const register = async (req, res) => {
       ),
       httpOnly: true,
       sameSite: "none",
-      sameSite: "none",
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
+      domain:
+        process.env.NODE_ENV === "production" ? ".onrender.com" : undefined,
     });
     res.status(201).json({
       status: "success",
@@ -271,8 +272,9 @@ export const login = async (req, res) => {
       ),
       httpOnly: true,
       sameSite: "none",
-      sameSite: "none",
-      secure: process.env.NODE_ENV === "production",
+      secure: true,
+      domain:
+        process.env.NODE_ENV === "production" ? ".onrender.com" : undefined,
     });
 
     //3) if everything is ok, send token to client
