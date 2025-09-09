@@ -29,7 +29,7 @@ app.use("/api/input", (req, res) => {
   });
 });
 
-app.all("*all", (req, res) => {
+app.all("*", (req, res) => {
   res.status(404).send("Error:404 Page Not found");
 });
 
