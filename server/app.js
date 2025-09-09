@@ -9,18 +9,11 @@ const app = express();
 
 app.use(
   cors({
-<<<<<<< HEAD
     origin:
       process.env.NODE_ENV === "production"
         ? ["https://hive-ecru.vercel.app", "https://hive-wt4n.onrender.com"]
         : "http://localhost:3000",
     credentials: true,
-=======
-    origin: "https://hive-ecru.vercel.app",
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true, 
->>>>>>> 9e9e76520d9e5182e015ef6e96d2d156fe6daabc
   })
 );
 app.options("*", cors());
