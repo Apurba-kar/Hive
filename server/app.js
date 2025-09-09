@@ -7,14 +7,17 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 const app = express();
 
-app.use(express.json());
-app.use(cookieParser());
 app.use(
   cors({
     origin: "https://hive-ecru.vercel.app",
-    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true, 
   })
 );
+app.options("*", cors());
+app.use(express.json());
+app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/chat", chatRoutes);
