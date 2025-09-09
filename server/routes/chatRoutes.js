@@ -86,7 +86,6 @@ router.post("/message", async (req, res) => {
   );
 
   res.status(200).json({
-    /*******  271b94b4-2407-4e23-a153-c3ed138588fe  *******/
     status: "success",
     // answer,
   });
