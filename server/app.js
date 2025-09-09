@@ -15,8 +15,11 @@ app.use(
       process.env.NODE_ENV === "production"
         ? ["https://hive-ecru.vercel.app", "https://hive-wt4n.onrender.com"]
         : "http://localhost:3000",
+<<<<<<< HEAD
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+=======
+>>>>>>> ff53e82637d6a64c8f3795ab376ddaac38105a63
     credentials: true,
   })
 );
