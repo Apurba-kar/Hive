@@ -232,6 +232,7 @@ export const register = async (req, res) => {
       ),
       httpOnly: true,
       sameSite: "none",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
     });
     res.status(201).json({
@@ -269,6 +270,7 @@ export const login = async (req, res) => {
         Date.now() + process.env.JWT_COOKIE_EXPIRES_IN * 24 * 60 * 60 * 1000
       ),
       httpOnly: true,
+      sameSite: "none",
       sameSite: "none",
       secure: process.env.NODE_ENV === "production",
     });
