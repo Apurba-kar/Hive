@@ -154,29 +154,6 @@ The UI contains illustrative copy for:
 
 However, the codebase contains no calendar integration, event matcher, reminder schedule, notification worker, or email delivery implementation.
 
-## Performance Claims
-
-### Sub-300 ms Latency
-
-The repository contains **no benchmark or latency instrumentation** that verifies sub-300 ms latency.
-
-The code also does not distinguish:
-
-- Pinecone query latency
-- Embedding API latency
-- Gemini answer-generation latency
-- Full HTTP request latency
-
-The complete RAG request includes query embedding, Pinecone retrieval, Gemini generation, and database operations.
-
-### 20+ Concurrent Users
-
-The repository contains **no load test or concurrency test**. A capacity claim of 20+ concurrent users is therefore not verified.
-
-### 40–50% Time Savings
-
-The repository contains **no user study or before-and-after timing measurement** that verifies a 40–50% time savings. This figure would need to be supported by a controlled task-completion test or measured comparison.
-
 ## Deployment
 
 - Frontend configuration: Vercel
